@@ -110,7 +110,7 @@
   z-index: 4;
   transform:
     translate(var(--dx), var(--dy))
-    translate(calc(var(--px) * var(--depth) * -1px), calc(var(--py) * var(--depth) * -1px))
+    translate(calc(var(--px) * var(--depth) * -.45px), calc(var(--py) * var(--depth) * -.45px))
     rotate(var(--rot));
   animation: arrive 1.8s var(--ease) backwards;
 }
@@ -150,9 +150,9 @@
 .obj-mirror { left: 15%; bottom: 4%; width: clamp(120px, 10.5vw, 175px); animation-delay: 1s; }
 .obj-ball { right: 9%; bottom: 4%; width: clamp(160px, 13.5vw, 225px); animation-delay: 1.2s; }
 .obj-candle { left: 3%; top: 48%; width: clamp(120px, 10vw, 165px); animation-delay: 1.4s; }
-.obj-dagger { left: 42%; top: 11%; width: clamp(190px, 16vw, 270px); animation-delay: 1.6s; }
+.obj-dagger { left: 40%; top: 6%; width: clamp(260px, 22vw, 370px); animation-delay: 1.6s; }
 .obj-book { left: 14%; bottom: 5%; width: clamp(140px, 11.5vw, 190px); animation-delay: 1s; }
-.obj-key { left: 59.5%; top: 17%; width: clamp(120px, 9.6vw, 165px); animation-delay: 1.8s; }
+.obj-key { left: 64%; top: 21%; width: clamp(140px, 11vw, 195px); animation-delay: 1.8s; }
 
 /* sangre que gotea desde el borde superior: se ancla al documento (body), no a main, para pegarse al borde sin hueco */
 body:has(.blood) { position: relative; }
@@ -221,6 +221,10 @@ body:has(.blood) nav.top a, body:has(.blood) nav.top button { text-shadow: 0 0 6
 :root[data-intro='dark'] .obj-candle .lift { opacity: .45; }
 :root[data-intro='dark'] .obj-candle:hover .lift, :root[data-intro='dark'] .obj-candle:focus-visible .lift { opacity: 1; }
 .obj-candle .lift { transition: transform .5s var(--ease), filter .5s, opacity 1.2s; }
+/* en la intro el candelabro esta solo en el centro; al encenderlo se va a su sitio */
+.obj-candle { transition: left 1.8s var(--ease), top 1.8s var(--ease), width 1.8s var(--ease), translate 1.8s var(--ease); }
+:root[data-intro='dark'] .obj-candle { left: 50%; top: 50%; width: clamp(150px, 12vw, 200px); translate: -50% -50%; }
+:root[data-intro='dark'] .intro-hint { top: calc(50% + clamp(150px, 12vw, 200px) + 1.2rem); bottom: auto; }
 .intro-hint {
   position: absolute; left: 0; right: 0; bottom: 1.2rem; z-index: 8; margin: 0; text-align: center;
   font-size: .8rem; letter-spacing: .32em; color: var(--ink-dim); pointer-events: none;
@@ -250,7 +254,7 @@ body:has(.blood) nav.top a, body:has(.blood) nav.top button { text-shadow: 0 0 6
   .whisper { display: none; }
   .obj { position: relative; inset: auto !important; width: 100% !important; max-width: 165px; transform: rotate(calc(var(--rot) * .4)); animation: none; }
   .obj-book { max-width: 150px; }
-  .obj-key { max-width: 130px; }
+  .obj-key { max-width: 145px; }
   .obj-mirror { max-width: 90px; }
   .obj-deck { max-width: 110px; }
   .obj-ball { max-width: 120px; }
@@ -272,15 +276,17 @@ body:has(.blood) nav.top a, body:has(.blood) nav.top button { text-shadow: 0 0 6
   .altar .obj-dagger, .altar .obj-poison { display: none; }
   /* el candelabro se queda en movil: es la intro y el interruptor de tema */
   .obj-candle { grid-column: 1 / -1; max-width: 150px; margin-top: 2.6rem; }
+  :root[data-intro='dark'] .obj-candle { left: auto; top: auto; width: auto; translate: none; }
+  :root[data-intro='dark'] .intro-hint { top: auto; bottom: 1.2rem; }
   .intro-hint { position: fixed; bottom: 1.2rem; font-size: .7rem; padding: 0 1rem; }
   .blood { height: 360px; }
 }
 
 /* abanico de la carta de Code: Sacerdotisa y Emperatriz asoman por detras y se abren al pasar */
 .deck-fan { position: relative; display: block; }
-.deck-fan .fan-main { position: relative; z-index: 2; }
+.deck-fan .fan-main { position: relative; z-index: 3; }
 .deck-fan .fan-card { position: absolute; inset: 0; z-index: 1; opacity: 0; transform-origin: 50% 92%; transition: transform .7s var(--ease), opacity .45s; }
-.deck-fan .fan-l { transform: rotate(0deg) translateX(0); }
+.deck-fan .fan-l { z-index: 2; transform: rotate(0deg) translateX(0); }
 .deck-fan .fan-r { transform: rotate(0deg) translateX(0); }
 .obj.fanned .deck-fan .fan-card, .obj:hover .deck-fan .fan-card, .obj:focus-visible .deck-fan .fan-card { opacity: 1; }
 .obj.fanned .deck-fan .fan-l, .obj:hover .deck-fan .fan-l, .obj:focus-visible .deck-fan .fan-l { transform: rotate(11deg) translateX(12%); }
@@ -356,3 +362,6 @@ body:has(.blood) nav.top a, body:has(.blood) nav.top button { text-shadow: 0 0 6
 .grimoire .g-block, .grimoire .g-leaf { opacity: 0; transition: opacity .25s ease; }
 .obj-book:hover .g-block, .obj-book:focus-visible .g-block, .obj-book.fanned .g-block,
 .obj-book:hover .g-leaf, .obj-book:focus-visible .g-leaf, .obj-book.fanned .g-leaf { opacity: 1; transition-delay: .9s; }
+
+/* las cartas del abanico son opacas: sin esto, las de detras se ven a traves de la de delante (sobre todo en modo dia) */
+.deck-fan .fan-main, .deck-fan .fan-card { background: var(--bg); }

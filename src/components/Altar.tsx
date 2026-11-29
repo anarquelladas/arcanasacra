@@ -25,7 +25,7 @@ interface Gaze { file: string; eyes: readonly (readonly [number, number, number]
 // Retratos elegidos por Ann (el 1 y el 2); al pulsar alternan.
 const GAZES: readonly Gaze[] = [
   { file: 'elvira-a', eyes: [[26.18, 38.13, 10], [73.82, 37.95, -10]], iris: 11.4 },
-  { file: 'elvira-c', eyes: [[40.07, 35.73, 0], [60.0, 36.29, 0]], iris: 4.6 },
+  // Guardado sin usar (por ahora solo el primero): { file: 'elvira-c', eyes: [[40.07, 35.73, 0], [60.0, 36.29, 0]], iris: 4.6 },
 ];
 
 // Recorrido del iris (% de su ancho).
@@ -76,7 +76,7 @@ export default function Altar() {
   const [look, setLook] = useState<[number, number]>([0, 0]);
   const [gaze, setGaze] = useState(0);
   // en cada carga aparece uno de los retratos al azar (se elige en el cliente para no romper la hidratacion)
-  useEffect(() => { setGaze(Math.floor(Math.random() * GAZES.length)); }, []);
+  // (con un solo retrato no hace falta elegir al azar) useEffect(() => { setGaze(Math.floor(Math.random() * GAZES.length)); }, []);
   // intro: la mesa empieza a oscuras hasta que se enciende el candelabro (el atributo data-intro lo pone el script del <head>)
   const [intro, setIntro] = useState(false);
   const [hint, setHint] = useState(false);
@@ -102,10 +102,10 @@ export default function Altar() {
     return () => mo.disconnect();
   }, []);
 
-  // pista sutil si tras unos segundos nadie ha encontrado el candelabro
+  // mensaje bajo el candelabro (centrado en la intro) casi desde el principio
   useEffect(() => {
     if (!intro) { setHint(false); return; }
-    const id = setTimeout(() => setHint(true), 6000);
+    const id = setTimeout(() => setHint(true), 1200);
     return () => clearTimeout(id);
   }, [intro]);
 
@@ -129,15 +129,22 @@ export default function Altar() {
   // parallax + mirada del ojo
   useEffect(() => {
     const el = stage.current!;
-    let raf = 0;
+    let raf = 0, glide = 0;
+    // el desplazamiento de los objetos sigue al cursor con inercia (suave, sin saltos)
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    const step = () => {
+      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+      el.style.setProperty('--px', cx.toFixed(4));
+      el.style.setProperty('--py', cy.toFixed(4));
+      glide = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.0005 ? requestAnimationFrame(step) : 0;
+    };
     const onMove = (e: PointerEvent) => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const r = el.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width - 0.5;
-        const ny = (e.clientY - r.top) / r.height - 0.5;
-        el.style.setProperty('--px', nx.toFixed(3));
-        el.style.setProperty('--py', ny.toFixed(3));
+        tx = (e.clientX - r.left) / r.width - 0.5;
+        ty = (e.clientY - r.top) / r.height - 0.5;
+        if (!glide) glide = requestAnimationFrame(step);
         const eye = el.querySelector('.tracking-eye')?.getBoundingClientRect();
         if (eye) {
           const dx = e.clientX - (eye.left + eye.width / 2);
@@ -149,7 +156,7 @@ export default function Altar() {
       });
     };
     addEventListener('pointermove', onMove);
-    return () => removeEventListener('pointermove', onMove);
+    return () => { removeEventListener('pointermove', onMove); cancelAnimationFrame(raf); cancelAnimationFrame(glide); };
   }, []);
 
 
@@ -207,7 +214,7 @@ export default function Altar() {
         <button
           className="eye-btn"
           onClick={() => { playSound('eye'); setPrev(gaze); setGaze((gaze + 1) % GAZES.length); clearTimeout(fuse.current); fuse.current = setTimeout(() => setPrev(null), 1900); }}
-          aria-label="Elvira, Mistress of the Dark: click to change her gaze"
+          aria-label="Elvira, Mistress of the Dark: her eyes follow the cursor"
         >
           <span className="tracking-eye eye">
             {prev !== null && prev !== gaze && <Portrait g={GAZES[prev]} look={look} ghost />}
@@ -215,7 +222,7 @@ export default function Altar() {
             <Dual file="frame.webp" className="frame-img" lazy={false} />
           </span>
         </button>
-        <BatPerch />
+        {/* Murcielago retirado por ahora: <BatPerch /> */}
         </div>
         <h1>Arcana Sacra</h1>
         <p className="tagline">tattoo, drawing &amp; code</p>
@@ -223,7 +230,7 @@ export default function Altar() {
         <p className="whisper caps">move the objects · some open doors · her gaze changes if you touch it</p>
       </header>
 
-      {intro && hint && <p className="intro-hint caps" role="status">somewhere in the dark, a candelabrum waits</p>}
+      {intro && hint && <p className="intro-hint caps" role="status">light the candelabrum</p>}
 
       {THINGS.map((t) => {
         const off = moved[t.id] ?? [0, 0];

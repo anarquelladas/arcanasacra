@@ -150,13 +150,13 @@ export function BallChoice({ className = '' }: { className?: string }) {
   return <Stamp name={v} className={className} />;
 }
 
-/** PRUEBA: polilla candidata. Por defecto la actual; ?moth=b (Brahmaea) o ?moth=s (Saturnia pyri) en la URL para compararlas. */
+/** PRUEBA: polilla candidata. Por defecto Saturnia pyri; ?moth=a (la anterior, esfinge) o ?moth=b (Brahmaea) en la URL para compararlas. */
 export function MothChoice({ className = '' }: { className?: string }) {
-  const [f, setF] = useState('moth.webp');
+  const [f, setF] = useState('moth-saturnia.webp');
   useEffect(() => {
     try {
       const v = new URLSearchParams(location.search).get('moth');
-      if (v === 'b') setF('moth-brahmaea.webp'); else if (v === 's') setF('moth-saturnia.webp');
+      if (v === 'a') setF('moth.webp'); else if (v === 's') setF('moth-saturnia.webp'); else if (v === 'b') setF('moth-brahmaea.webp');
     } catch { /* sin URL */ }
   }, []);
   return <MothStamp className={className} file={f} />;

@@ -62,3 +62,7 @@ Posiciones de ojos e iris en `GAZES` de `Altar.tsx`. El retrato va en left 21.7 
 ## Sesion 2026-11-27 (sello de lacre + bola 4)
 - Sello: "Wax seal on menu" (Lou Stejskal, CC BY 2.0, Commons 15248088320) y "Our wax seal" R (Brendan Riley, CC BY 2.0, 5077120580). Mascara por rojo (r-max(g,b)>50) + relleno + erosion; scripts en scratchpad seal.mjs/lib.mjs. Quedan en docs/img/candidatas-bola4/seal-*.webp (no copiados a public).
 - Bola: A Dresde sirena (Daderot, PD, DSC07969), B Fairbanks marfil+peana (Daderot, PD, DSC04369), C Zodiac stand Museum of Witchcraft (Ethan Doyle White, CC BY-SA 4.0). Mascaras a mano (elipses/poligonos) + saturacion.
+
+## Sesion 2026-11-29 (llaves y daga en linea)
+- scripts/outline.mjs (node+sharp, sin trama): silueta suavizada + contorno interior grueso (dt chamfer), lineas = gris suavizado mucho mas oscuro que su entorno (gl-gs>T), hachuras diagonales; noche variante b = cuerpo hueso con lineas talladas. Fotos en scratchpad src-linea (Special:FilePath con UA generico funciona).
+- rk2001 original es 6647 px: el crop de engrave.mjs (2200,560,980x1330) estaba para version a 4000 px; en outline.mjs crop 3560,1150,1800x1820. Anillo: hramp (sombra en media luna) en vez de hachura por luminancia.
