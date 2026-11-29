@@ -227,7 +227,7 @@ export default function Altar() {
         <h1>Arcana Sacra</h1>
         <p className="tagline">tattoo, drawing &amp; code</p>
         <span className="rule" aria-hidden="true" />
-        <p className="whisper caps">move the objects · some open doors · her gaze changes if you touch it</p>
+        <p className="whisper caps">move the objects · some open doors</p>
       </header>
 
       {intro && hint && <p className="intro-hint caps" role="status">light the candelabrum</p>}
