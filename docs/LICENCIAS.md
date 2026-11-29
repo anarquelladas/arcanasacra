@@ -39,9 +39,10 @@ Pie de la web (`Base.astro`) y README llevan los créditos agrupados por autor; 
 | `elvira.webp` (gabinete, `Stamp elvira`) | Orange County Archives (35641035160) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Elvira_promoting_Knott%27s_Berry_Farm%27s_Halloween_Haunt_(35641035160).jpg | sí | ok |
 | **frame.webp** (marco ovalado en uso) | Aportado por Ann; autor desconocido | **Sin confirmar** | por confirmar | no | **sin confirmar** (riesgo) |
 | frame-wide (Cuvilliés CH 18238167) | F. de Cuvilliés / C. A. von Lespilliez | Dominio público | https://commons.wikimedia.org/wiki/File:Bound_Print,_Frame_with_Rocaille_Volutes_and_Wings,_Premier_Livre_de_Cadres_(First_Book_of_Frames),_1740%E2%80%9368_(CH_18238167).jpg | no hace falta | retirado del repo; la tarea 2.2.10 original ya no aplica (elvira-d/e y frame-wide borrados) |
-
+| **Logo / favicon** (`public/favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`, `og-logo.png`): toro con tercer ojo | Toro: Jebulon, *Stone bull's head rhyton* (Heraklion Archaeological Museum, Minoico, c. 1600-1450 a. C.) · Ojo: *Lover's Eyes*, The Met (DT4436) | CC0 (ambas) | https://commons.wikimedia.org/wiki/File:Stone_bull%27s_head_rhyton_archmus_Heraklion.jpg · https://commons.wikimedia.org/wiki/File:Lover%27s_Eyes_MET_DT4436.jpg | no hace falta (CC0; ya hay credito de The Met) | ok. Hecho con `scripts/logo-toro/`. Candidata C (no usada): *Bucranium* MET DP100986, CC0. |
+$
 Fotos de Elvira retiradas del repo (b, d, e, f, g, h, i; Ann eligio a y c el 2026-11-27, 2.8.6) y marco frame-wide2 (retirado): sin crédito pendiente. Los orígenes de b, d, e constan en `docs/elvira-gazes.md` por si se recuperan.
-Texturas (`public/tex/paper.webp`, `slate.webp`): generadas con `scripts/textures.py` (propias). `favicon.svg/.ico`: no consta autor; por confirmar (probablemente propios).
+Texturas (`public/tex/paper.webp`, `slate.webp`): generadas con `scripts/textures.py` (propias). El `favicon.svg` antiguo (ojo dibujado a mano) se retiro el 2026-11-29: ahora el logo es el toro de arriba.
 
 ## Fuentes
 

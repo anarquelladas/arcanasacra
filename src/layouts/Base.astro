@@ -23,8 +23,13 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.taglin
     <meta name="description" content={description} />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://arcanasacra.net/og-logo.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="theme-color" content="#0e0d0b" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
       // tema guardado (día / noche) antes de pintar, para que no parpadee
       // sin eleccion guardada, se sigue el tema del sistema (oscuro / claro)
