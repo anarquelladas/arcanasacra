@@ -67,12 +67,16 @@ Si algún día la API de GitHub te limita, crea un token de solo lectura y ponlo
 Convertidas a alto contraste con `scripts/contrast.py` a partir de:
 
 - Walters Art Museum (dominio público): espejo etrusco, palmatoria de Sèvres, llave, daga, tintero, y la daga horizontal (Turkish, *Dagger and Scabbard*, Walters 5177; Commons: Turkish_-_Dagger_and_Scabbard_-_Walters_5177.jpg).
+- Walters Art Museum (CC0), *T'oros Roslin Gospels, Binding* (Walters W.539): grimorio de la portada (puerta a About).
+- Ernst Haeckel, *Kunstformen der Natur* (lamina Chiroptera, dominio publico): murcielago en vuelo; August Specht, *Brehms Tierleben* (1911, dominio publico): murcielago posado.
 - Rijksmuseum (CC0), vía Wikimedia Commons: llaves del llavero de la portada (*Sleutel* BK-KOG-2301 y BK-16959) y argolla recortada de BK-KOG-2001.
 - The Met (CC0): *Lover's Eyes* (el ojo), esfera de cristal, candelabro de Augustus Pugin.
 - Ernst Haeckel, *Kunstformen der Natur* (dominio público): murciélagos.
 - Andreas Vesalius, *De humani corporis fabrica* (dominio público): esqueleto.
 - Wellcome Collection, frasco de veneno verde (CC BY 4.0).
 - Marco ovalado del medallón (`frame.webp`): imagen aportada por Ann; **origen sin confirmar** (riesgo anotado en `docs/LICENCIAS.md`).
+- Bola de cristal de prueba (`ball-3.webp`, `ball-4.webp`): de Pinterest, aportadas por Ann; **origen sin confirmar** (riesgo anotado en `docs/LICENCIAS.md`).
+- Polillas candidatas (`moth-brahmaea.webp`, `moth-saturnia.webp`): origen **sin confirmar** hasta elegir una (ver `docs/LICENCIAS.md`).
 - Orange County Archives, fotos promocionales de Elvira para Knott's Berry Farm (CC BY 2.0), Wikimedia Commons: retratos de la portada y del gabinete (IDs de Flickr 35859341932, 36030656275, 35641035160). Recortadas y pasadas a alto contraste.
   Aviso: Elvira es un personaje registrado y la imagen de Cassandra Peterson tiene derechos de imagen; se usa como homenaje, no como respaldo.
 - Didier Descouens, Wikimedia Commons (CC BY-SA 4.0): esfinge de la calavera (*Acherontia atropos*) y polilla moteada (*Biston betularia*).

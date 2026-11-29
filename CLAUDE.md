@@ -40,7 +40,8 @@ python3 scripts/blood.py       # goteo y gota de sangre
 | `public/objetos/*.webp` | Imágenes en tinta hueso (modo noche) · `public/objetos/ink/*.webp` en tinta negra (modo día) |
 | `scripts/contrast.py` | Recorta (GrabCut) y pasa fotos a alto contraste tipo sello |
 | `scripts/lineart.py` | Igual para grabados de línea o fondos difíciles (modos ink / white / sat) |
-| `scripts/blood.py` | Genera el goteo y la gota de sangre |
+| `scripts/blood.py` | (en desuso) goteo de sangre; ahora `src/components/Blood.tsx` |
+| `scripts/wax-seal.mjs` | Genera `public/objetos/seal.webp` (lacre granate con relieve y una A; necesita playwright) |
 | `.claude/agents/` | Subagentes del proyecto (ver abajo) |
 
 ## Dirección de arte (lo aprendido con Ana — respetarlo siempre)
@@ -65,7 +66,7 @@ Lo que **no le gusta** (ya lo rechazó):
 - Diseños genéricos "que se nota que son de IA".
 
 Paleta: fondo `#0e0d0b` + textura pizarra; hueso `#e9dfc8`; tinta `#1a1611`; único acento: rojo sangre/lacre.
-Sangre: `public/objetos/blood-drip.webp` y `blood-drop.webp`, generadas por código; **oscura** (granate casi negro) y saliendo de un límite (borde superior de la página), nunca a media página.
+Sangre: `src/components/Blood.tsx`, simulada en canvas (banda fina en el borde superior de la portada de la que cuelgan gotas que crecen, se estiran y caen; filtro SVG "goo"). **Oscura** (granate casi negro) y saliendo siempre del borde superior de la página. `blood-drip.webp` ya no se usa (guardada); `blood-drop.webp` sigue en la daga.
 
 ## Imágenes y licencias
 
