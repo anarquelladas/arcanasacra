@@ -216,7 +216,18 @@ body:has(.blood) nav.top a, body:has(.blood) nav.top button { text-shadow: 0 0 6
   );
 }
 /* intro: la mesa esta a oscuras (salvo la luz del cursor) hasta que se enciende el candelabro; el script del <head> pone data-intro */
-:root[data-intro='dark'] .altar::after { opacity: 1; }
+:root[data-intro='dark'] .altar::after {
+  position: fixed; /* cubre toda la ventana (tambien el tramo de arriba), no solo la mesa */
+  opacity: 1;
+  /* a oscuras de verdad: el cursor solo deja ver un resplandor pequeno y tenue, sin revelar los objetos */
+  background: radial-gradient(
+    circle 95px at calc((var(--px) + .5) * 100%) calc((var(--py) + .5) * 100%),
+    rgba(5, 4, 3, .9) 0, rgba(3, 2, 2, .97) 55%, rgba(2, 2, 1, .995) 100%
+  );
+}
+/* en la intro solo responde el candelabro: ni rotulos ni objetos que se abren hasta que se encienda */
+:root[data-intro='dark'] .obj:not(.obj-candle) { pointer-events: none; }
+:root[data-intro='dark'] .whisper { opacity: 0; }
 :root[data-intro='dark'] .obj-candle { z-index: 7; }
 :root[data-intro='dark'] .obj-candle .lift { opacity: .45; }
 :root[data-intro='dark'] .obj-candle:hover .lift, :root[data-intro='dark'] .obj-candle:focus-visible .lift { opacity: 1; }
