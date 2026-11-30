@@ -210,6 +210,9 @@ a:hover .moth-fly .wing-img.r, .cubby:hover .moth-fly .wing-img.r { animation: f
 .v-light { display: none !important; }
 :root[data-theme='light'] .v-dark { display: none !important; }
 :root[data-theme='light'] .v-light { display: block !important; }
+/* la intro es siempre a oscuras: aunque el tema guardado sea el dia, se ven las imagenes de noche (si no, la tinta negra se pierde en la oscuridad) */
+:root[data-intro='dark'][data-theme='light'] .v-dark { display: block !important; }
+:root[data-intro='dark'][data-theme='light'] .v-light { display: none !important; }
 :root[data-theme='light'] .stamp .shine { display: none; }
 :root[data-theme='light'] .obj .lift { filter: drop-shadow(0 6px 6px rgba(60, 45, 25, .18)); }
 :root[data-theme='light'] .cubby .item { filter: none; }

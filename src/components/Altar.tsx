@@ -243,7 +243,7 @@ export default function Altar() {
         };
         const inner = (
           <>
-            <span className="lift">{t.id === 'candle' ? <CandelabrumStamp lit={flames} smoke={candleOff} /> : t.node}</span>
+            <span className="lift">{t.id === 'candle' ? <CandelabrumStamp lit={flames && !intro} smoke={candleOff} /> : t.node}</span>
             {t.label && (
               <span className="tag" aria-hidden="true">
                 {t.label}

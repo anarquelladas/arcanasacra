@@ -233,6 +233,8 @@ body:has(.blood) nav.top a, body:has(.blood) nav.top button { text-shadow: 0 0 6
 :root[data-intro='dark'] .obj-candle { z-index: 7; }
 :root[data-intro='dark'] .obj-candle .lift { opacity: .45; }
 :root[data-intro='dark'] .obj-candle:hover .lift, :root[data-intro='dark'] .obj-candle:focus-visible .lift { opacity: 1; }
+/* sin cursor (movil/tactil) no hay hover que lo avive: el candelabro se ve entero desde el principio */
+@media (hover: none), (max-width: 760px) { :root[data-intro='dark'] .obj-candle .lift { opacity: 1; } }
 .obj-candle .lift { transition: transform .5s var(--ease), filter .5s, opacity 1.2s; }
 /* en la intro el candelabro esta solo en el centro; al encenderlo se va a su sitio */
 .obj-candle { transition: left 1.8s var(--ease), top 1.8s var(--ease), width 1.8s var(--ease), translate 1.8s var(--ease); }
