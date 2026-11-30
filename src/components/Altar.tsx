@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { playSound } from '../lib/sound';
 import Blood from './Blood';
 import BatPerch from './BatPerch';
-import { CandelabrumStamp, BallChoice, MothChoice, DaggerHStamp, DeckStamp, Dual, GrimoireStamp, KeysStamp, MothStamp, Stamp } from './Stamp';
+import { CandelabrumStamp, BallChoice,DaggerHStamp, DeckStamp, Dual, GrimoireStamp, KeysStamp, MothStamp, Stamp } from './Stamp';
 import './altar.css';
 
 // La portada es una mesa de curiosidades: cada objeto se puede arrastrar,
@@ -32,7 +32,7 @@ const GAZES: readonly Gaze[] = [
 const TRAVEL = 34;
 
 const THINGS: Thing[] = [
-  { id: 'moth', href: '/art/', label: 'Art', hint: 'tattoos & drawings', depth: 8, rot: -6, node: <MothChoice /> },
+  { id: 'moth', href: '/art/', label: 'Art', hint: 'tattoos & drawings', depth: 8, rot: -6, node: <MothStamp file="moth-saturnia.webp" /> },
   { id: 'deck', href: '/code/', label: 'Code', hint: 'projects & agents', depth: 6, rot: 5, node: <DeckStamp /> },
   // Guardado sin usar: { id: 'mirror', href: '/about/', label: 'About', hint: 'who is behind it', depth: 5, rot: -8, node: <Stamp name="mirror" /> },
   // PRUEBA: bolas candidatas 3 y 4 (la roja 4 por defecto; ?ball=3 para la 3). La bola original (Stamp name="ball") queda guardada sin usar.
@@ -40,7 +40,7 @@ const THINGS: Thing[] = [
   { id: 'candle', depth: 3, rot: 0, node: null }, // el candelabro se pinta aparte: depende del estado de la luz
   { id: 'book', href: '/about/', label: 'About', hint: 'who is behind it', depth: 5, rot: -4, node: <GrimoireStamp /> },
   { id: 'dagger', depth: 12, rot: -5, node: <DaggerHStamp /> },
-  { id: 'key', href: '/contact/', label: 'Contact', hint: 'send me a letter', depth: 9, rot: -8, node: <KeysStamp /> }, // provisional: el reparto de objetos y enlaces se decidira despues
+  { id: 'key', depth: 9, rot: -8, node: <KeysStamp /> }, // decorativas. Reparto definitivo: Art=polilla, Code=cartas, About=grimorio, Contact=bola
 ];
 
 /** Un retrato con sus iris que siguen al cursor. El nuevo entra fundiendose sobre el anterior (ghost). */

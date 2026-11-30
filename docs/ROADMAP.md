@@ -82,9 +82,9 @@ Objetivo: ver `develop` en una URL de vista previa y `main` en `arcanasacra.net`
 - [x] 2.8.9 `license-auditor`: creditos de `frame-wide2` (Cuvilliés CH 18238247, PD) y de las fotos g/h/i (Orange County Archives, CC BY 2.0: manos en la cintura 35641035160 y sombrero 1991 35641028170).
 
 ## Pendiente de la sesión 2026-11-27 (siguiente sesión)
-- [ ] P.1 Polilla de la portada: a Ann le gusta que la actual (esfinge) "luce más polilla" pero prefiere el estilo grabado de Brahmaea/Saturnia (parecen mariposa). Buscar MÁS opciones de polilla (cuerpo grueso, alas estrechas, oscura) con estilo grabado de alto contraste; candidatas en `docs/img/candidatas-polilla/`; `?moth=b` y `?moth=s` para comparar en develop. Al elegir: dejarla fija y acreditar. · *Dueño*: `image-alchemist` + Ann.
+- [x] P.1 Polilla de la portada: elegida **Saturnia pyri** (Descouens, CC BY-SA 4.0), fija; código de prueba `?moth=` y Brahmaea retirados (2026-11-30). · *Dueño*: Ann.
 - [ ] P.2 Bola de cristal: roja (4) es la predeterminada, `?ball=3` la otra; origen Pinterest sin confirmar (anotar en LICENCIAS.md). Decidir si pulir el montaje, usar 1/2 sin montar o buscar una real. · *Dueño*: Ann + `image-alchemist`.
-- [ ] P.3 Reparto de puertas: Contact = bola, About = grimorio; llaves y daga decorativas. Decidir el reparto definitivo. · *Dueño*: Ann.
+- [x] P.3 Reparto de puertas: Art = polilla, Code = cartas, About = grimorio, Contact = bola; llaves y daga decorativas (2026-11-30).
 - [ ] P.4 Decoración para las otras páginas (Art, Code, About, Contact) con equivalentes libres a las imágenes de Pinterest de Ann (encaje, cruz, rosario, tijeras, corazones). · *Dueño*: `image-alchemist` + `frontend-artisan`.
 - [ ] P.5 Probar en móvil táctil: grimorio, abanico de la carta de Code, murciélago, llavero. · *Dueño*: `qa-tester`.
 
