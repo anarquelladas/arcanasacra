@@ -234,7 +234,7 @@ nav.top { transition: opacity 1.6s ease; }
 :root[data-intro='dark'] .obj:not(.obj-candle) { pointer-events: none; }
 :root[data-intro='dark'] .whisper { opacity: 0; }
 :root[data-intro='dark'] .obj-candle { z-index: 7; }
-:root[data-intro='dark'] .obj-candle .lift { opacity: .45; }
+:root[data-intro='dark'] .obj-candle .lift { opacity: .8; }
 :root[data-intro='dark'] .obj-candle:hover .lift, :root[data-intro='dark'] .obj-candle:focus-visible .lift { opacity: 1; }
 /* sin cursor (movil/tactil) no hay hover que lo avive: el candelabro se ve entero desde el principio */
 @media (hover: none), (max-width: 760px) { :root[data-intro='dark'] .obj-candle .lift { opacity: 1; } }
@@ -245,9 +245,21 @@ nav.top { transition: opacity 1.6s ease; }
 :root[data-intro='dark'] .intro-hint { top: calc(50% + clamp(150px, 12vw, 200px) + 1.2rem); bottom: auto; }
 .intro-hint {
   position: absolute; left: 0; right: 0; bottom: 1.2rem; z-index: 8; margin: 0; text-align: center;
-  font-size: .8rem; letter-spacing: .32em; color: var(--ink-dim); pointer-events: none;
-  animation: fade 3s ease both;
+  font-size: 1.05rem; letter-spacing: .26em; color: #e9dfc8; pointer-events: none; /* la intro siempre es oscura: hueso fijo, aunque el tema sea el dia */
+  text-shadow: 0 0 18px rgba(236, 222, 190, .35);
+  animation: fade 1.2s ease both, hint-pulse 2.4s ease-in-out 1.2s infinite;
 }
+.intro-hint .h-touch { display: none; }
+@media (hover: none) { .intro-hint .h-touch { display: inline; } .intro-hint .h-mouse { display: none; } }
+@keyframes hint-pulse { 50% { opacity: .55; } }
+/* halo que late alrededor del candelabro: indica que es lo que hay que pulsar */
+:root[data-intro='dark'] .obj-candle { cursor: pointer; }
+:root[data-intro='dark'] .obj-candle::before {
+  content: ''; position: absolute; left: 50%; top: 42%; width: 190%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(236, 222, 190, .26), rgba(236, 222, 190, .08) 40%, transparent 68%);
+  animation: halo 2.4s ease-in-out infinite;
+}
+@keyframes halo { 0%, 100% { opacity: .35; scale: .9; } 50% { opacity: 1; scale: 1.05; } }
 
 /* llave */
 .obj-key .lift { transition: transform .8s cubic-bezier(.3, 1.6, .4, 1), filter .5s; }
