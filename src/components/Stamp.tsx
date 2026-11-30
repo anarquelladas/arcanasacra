@@ -150,18 +150,6 @@ export function BallChoice({ className = '' }: { className?: string }) {
   return <Stamp name={v} className={className} />;
 }
 
-/** PRUEBA: polilla candidata. Por defecto Saturnia pyri; ?moth=a (la anterior, esfinge) o ?moth=b (Brahmaea) en la URL para compararlas. */
-export function MothChoice({ className = '' }: { className?: string }) {
-  const [f, setF] = useState('moth-saturnia.webp');
-  useEffect(() => {
-    try {
-      const v = new URLSearchParams(location.search).get('moth');
-      if (v === 'a') setF('moth.webp'); else if (v === 's') setF('moth-saturnia.webp'); else if (v === 'b') setF('moth-brahmaea.webp');
-    } catch { /* sin URL */ }
-  }, []);
-  return <MothStamp className={className} file={f} />;
-}
-
 /** La carta de la portada: al pasar, detras salen en abanico La Sacerdotisa y La Emperatriz. */
 export function DeckStamp() {
   return (

@@ -60,6 +60,8 @@
   opacity: .5;
   animation: fade 2s ease 2.6s both;
 }
+/* modo dia: el texto tenue sobre papel claro se leia mal */
+:root[data-theme='light'] .whisper { opacity: .9; color: var(--ink); }
 .eye-wrap { position: relative; width: 30%; margin: 0 auto -1.6rem; z-index: 2; }
 .eye-btn {
   display: block;
@@ -149,7 +151,7 @@
 .obj-deck { right: 8%; top: 16%; width: clamp(150px, 12.5vw, 210px); animation-delay: .8s; }
 .obj-mirror { left: 15%; bottom: 4%; width: clamp(120px, 10.5vw, 175px); animation-delay: 1s; }
 .obj-ball { right: 9%; bottom: 4%; width: clamp(160px, 13.5vw, 225px); animation-delay: 1.2s; }
-.obj-candle { left: 3%; top: 48%; width: clamp(120px, 10vw, 165px); animation-delay: 1.4s; }
+.obj-candle { left: 3%; top: 48%; width: clamp(120px, 10vw, 165px); animation-delay: 0s; animation-duration: .5s; } /* sale al instante: es la intro y el interruptor de tema */
 .obj-dagger { left: 40%; top: 6%; width: clamp(260px, 22vw, 370px); animation-delay: 1.6s; }
 .obj-book { left: 14%; bottom: 5%; width: clamp(140px, 11.5vw, 190px); animation-delay: 1s; }
 .obj-key { left: 64%; top: 21%; width: clamp(140px, 11vw, 195px); animation-delay: 1.8s; }
@@ -225,12 +227,17 @@ body:has(.blood) nav.top a, body:has(.blood) nav.top button { text-shadow: 0 0 6
     rgba(5, 4, 3, .9) 0, rgba(3, 2, 2, .97) 55%, rgba(2, 2, 1, .995) 100%
   );
 }
+/* el menu de arriba (z-index 20) quedaba por encima de la oscuridad: durante la intro se apaga y reaparece al encender */
+nav.top { transition: opacity 1.6s ease; }
+:root[data-intro='dark'] nav.top { opacity: 0; pointer-events: none; }
 /* en la intro solo responde el candelabro: ni rotulos ni objetos que se abren hasta que se encienda */
 :root[data-intro='dark'] .obj:not(.obj-candle) { pointer-events: none; }
 :root[data-intro='dark'] .whisper { opacity: 0; }
 :root[data-intro='dark'] .obj-candle { z-index: 7; }
 :root[data-intro='dark'] .obj-candle .lift { opacity: .45; }
 :root[data-intro='dark'] .obj-candle:hover .lift, :root[data-intro='dark'] .obj-candle:focus-visible .lift { opacity: 1; }
+/* sin cursor (movil/tactil) no hay hover que lo avive: el candelabro se ve entero desde el principio */
+@media (hover: none), (max-width: 760px) { :root[data-intro='dark'] .obj-candle .lift { opacity: 1; } }
 .obj-candle .lift { transition: transform .5s var(--ease), filter .5s, opacity 1.2s; }
 /* en la intro el candelabro esta solo en el centro; al encenderlo se va a su sitio */
 .obj-candle { transition: left 1.8s var(--ease), top 1.8s var(--ease), width 1.8s var(--ease), translate 1.8s var(--ease); }
@@ -287,8 +294,10 @@ body:has(.blood) nav.top a, body:has(.blood) nav.top button { text-shadow: 0 0 6
   .altar .obj-dagger, .altar .obj-poison { display: none; }
   /* el candelabro se queda en movil: es la intro y el interruptor de tema */
   .obj-candle { grid-column: 1 / -1; max-width: 150px; margin-top: 2.6rem; }
-  :root[data-intro='dark'] .obj-candle { left: auto; top: auto; width: auto; translate: none; }
-  :root[data-intro='dark'] .intro-hint { top: auto; bottom: 1.2rem; }
+  /* en la intro el candelabro se fija en el centro de la ventana (no queda al final de la pagina) y no se puede hacer scroll hasta encenderlo */
+  :root[data-intro='dark'] { overflow: hidden; }
+  :root[data-intro='dark'] .obj-candle { position: fixed; left: 50% !important; top: 46% !important; width: 150px !important; max-width: 150px; margin: 0; translate: -50% -50%; z-index: 7; }
+  :root[data-intro='dark'] .intro-hint { top: calc(46% + 170px); bottom: auto; }
   .intro-hint { position: fixed; bottom: 1.2rem; font-size: .7rem; padding: 0 1rem; }
   .blood { height: 360px; }
 }
