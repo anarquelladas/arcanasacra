@@ -61,6 +61,7 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.taglin
     </footer>
     <style>
       .credits { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 2.4rem; text-align: center; font-size: .78rem; color: var(--ink-dim); opacity: .55; }
+      :root[data-theme='light'] .credits { opacity: .9; color: var(--ink); }
     </style>
     <Fireflies client:idle />
   </body>
