@@ -227,6 +227,9 @@ body:has(.blood) nav.top a, body:has(.blood) nav.top button { text-shadow: 0 0 6
     rgba(5, 4, 3, .9) 0, rgba(3, 2, 2, .97) 55%, rgba(2, 2, 1, .995) 100%
   );
 }
+/* el menu de arriba (z-index 20) quedaba por encima de la oscuridad: durante la intro se apaga y reaparece al encender */
+nav.top { transition: opacity 1.6s ease; }
+:root[data-intro='dark'] nav.top { opacity: 0; pointer-events: none; }
 /* en la intro solo responde el candelabro: ni rotulos ni objetos que se abren hasta que se encienda */
 :root[data-intro='dark'] .obj:not(.obj-candle) { pointer-events: none; }
 :root[data-intro='dark'] .whisper { opacity: 0; }
