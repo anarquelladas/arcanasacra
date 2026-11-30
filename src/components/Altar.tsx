@@ -105,7 +105,7 @@ export default function Altar() {
   // mensaje bajo el candelabro (centrado en la intro) casi desde el principio
   useEffect(() => {
     if (!intro) { setHint(false); return; }
-    const id = setTimeout(() => setHint(true), 1200);
+    const id = setTimeout(() => setHint(true), 400);
     return () => clearTimeout(id);
   }, [intro]);
 
@@ -230,7 +230,7 @@ export default function Altar() {
         <p className="whisper caps">move the objects · some open doors</p>
       </header>
 
-      {intro && hint && <p className="intro-hint caps" role="status">light the candelabrum</p>}
+      {intro && hint && <p className="intro-hint caps" role="status"><span className="h-mouse">click</span><span className="h-touch">tap</span> the candelabrum to light it</p>}
 
       {THINGS.map((t) => {
         const off = moved[t.id] ?? [0, 0];
