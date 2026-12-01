@@ -7,11 +7,13 @@ import { site, tools } from '../data/site';
 
 const { repos, error } = await getRepos();
 const sample = repos.length === 0;
+const tarotUrl = 'https://tarot.arcanasacra.net';
 if (error) console.warn(`[codigo] No se pudieron leer los repos: ${error}`);
 ---
 <Base title="Code" description="Software projects: TypeScript, React, Python, AI agents and Laravel.">
   <PageHead title="Arcana of Code" kicker="projects">
     <p>Each card is a project. Click one to reveal it.</p>
+    <p class="tarot-link"><a href={tarotUrl} target="_blank" rel="noreferrer">Open the tarot study: draw your own cards ↗</a></p>
   </PageHead>
 
   <ul class="botica" aria-label="Tools">
@@ -28,6 +30,9 @@ if (error) console.warn(`[codigo] No se pudieron leer los repos: ${error}`);
 <style>
   .botica { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 0; padding: 0 1rem; margin: -1rem auto 3rem; max-width: 720px; font-style: italic; color: var(--ink-dim); }
   .botica li + li::before { content: '·'; margin: 0 .8em; opacity: .5; }
+  .tarot-link { margin-top: .6rem; }
+  .tarot-link a { color: var(--ink); font-family: var(--caps); font-size: .82rem; letter-spacing: .26em; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .15em; }
+  .tarot-link a:hover { color: var(--ink-dim); }
   .all { text-align: center; margin: -1rem 0 5rem; }
   .all a { color: var(--ink-dim); font-family: var(--caps); font-size: .78rem; letter-spacing: .26em; text-decoration: none; }
   .all a:hover { color: var(--ink); }
