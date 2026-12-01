@@ -38,7 +38,7 @@ Objetivo: ver `develop` en una URL de vista previa y `main` en `arcanasacra.net`
 - [x] 1.2 Conectar Cloudflare Pages al repo `anarquelladas/arcanasacra`: preset Astro, `npm run build`, salida `dist`, `NODE_VERSION=22`, **rama de producción `main`**, vistas previas de ramas activadas. · *Dueño*: Ana, guiada por `portfolio-keeper` · *Hecho cuando*: existe una URL `*.pages.dev` y `develop` genera su propia vista previa. (hecho 2026-11-26)
 - [x] 1.3 Custom domain `arcanasacra.net` (y `www`) en el proyecto Pages. · *Dueño*: Ana · dep.: 1.2 · *Hecho cuando*: `https://arcanasacra.net` responde con HTTPS. (hecho 2026-11-26; `www` pendiente de comprobar)
 - [x] 1.4 Primera publicación: PR `develop` → `main` solo con lo ya revisado. · *Dueño*: Ana aprueba · dep.: 1.2, 2.1. (PR #2 fusionado)
-- [!] 1.5 Email Routing: `hello@arcanasacra.net` → Gmail de Ana. · *Dueño*: Ana, guiada por `portfolio-keeper`.
+- [x] 1.5 Email Routing: `hello@arcanasacra.net` → Gmail de Ana (hecho 2026-12-01 con cf CLI; probar enviando un correo). · *Dueño*: Ana, guiada por `portfolio-keeper`.
 - [!] 1.6 Deploy Hook de Cloudflare como secreto `CLOUDFLARE_DEPLOY_HOOK` en GitHub; probar `refresh.yml` a mano. · *Dueño*: Ana · dep.: 1.2.
 
 ## Fase 2 — Revisión y limpieza (lo que ya existe)
@@ -148,3 +148,4 @@ Objetivo: ver `develop` en una URL de vista previa y `main` en `arcanasacra.net`
 | 2026-11-27 | P.1, P.4, P.5 | agentes | P.1: 6 polillas candidatas (`docs/img/candidatas-polilla/CANDIDATAS-P1b.md`); P.4: candidatas de encaje, cruces, tijeras y corazon (`docs/img/candidatas-decoracion/`); P.5: informe en `docs/qa/2026-11-27-movil-tactil/`. Pendiente de Ann: elegir polilla (P.1) y decoracion (P.4). |
 | 2026-11-29 | portada | image-alchemist | Llaves y daga rehechas como grabado de linea (`scripts/outline.mjs`, sin trama): contorno grueso, lineas solo en bordes reales, hachuras; noche = cuerpo hueso con trazo tallado, dia = tinta. Candidatas y hojas de contacto en `docs/img/candidatas-linea/`. Mismas fuentes y tamanos. Pendiente de ver en la web y que Ann confirme. |
 | 2026-11-29 | logo | image-alchemist | Logo del toro con tercer ojo (rhyton minoico CC0 + ojo de Lover's Eyes CC0) en sello redondo: favicon.ico, apple-touch-icon, icon-192/512, og-logo; 3 candidatas y hoja de contacto en `docs/img/candidatas-logo/`; scripts en `scripts/logo-toro/`. Retirado el favicon.svg dibujado a mano. Pendiente: que Ann confirme. |
+| 2026-12-01 | 1.5, 3.2, tarot, Art | Claude | Email Routing activo (hello@ → Gmail); LinkedIn en Contact; enlace a tarot.arcanasacra.net desde Code; gabinete de Art con marcos vacios "your art here". Rama feat/tarot-enlace. |

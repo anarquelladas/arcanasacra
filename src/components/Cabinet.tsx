@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import type { ArtKind, ArtPiece, Placeholder } from '../data/art';
+import type { ArtKind, ArtPiece } from '../data/art';
 import { playSound } from '../lib/sound';
 import { CandelabrumStamp, DaggerStamp, MothStamp, Stamp } from './Stamp';
 import './cabinet.css';
@@ -7,26 +7,6 @@ import './cabinet.css';
 // Gabinete de curiosidades: cada hueco guarda una pieza.
 // Los filtros corren una cortina sobre lo que no toca; al pulsar, la pieza se
 // abre en un medallón ovalado.
-
-const PH: Record<Placeholder, (c: string) => ReactNode> = {
-  moth: (c) => <MothStamp className={c} />,
-  pepper: (c) => <Stamp name="moth-pepper" className={c} />,
-  deathshead: (c) => <Stamp name="deathshead" className={c} />,
-  key: (c) => <Stamp name="key" className={c} />,
-  candle: (c) => <Stamp name="candle" className={c} />,
-  candelabrum: (c) => <CandelabrumStamp className={c} />,
-  mirror: (c) => <Stamp name="mirror" className={c} />,
-  eye: (c) => <Stamp name="eye" className={c} />,
-  tarot: (c) => <Stamp name="tarot" className={c} />,
-  inkwell: (c) => <Stamp name="inkwell" className={c} />,
-  dagger: (c) => <DaggerStamp className={c} />,
-  ball: (c) => <Stamp name="ball" className={c} />,
-  poison: (c) => <Stamp name="poison" className={c} />,
-  bat: (c) => <Stamp name="bat" className={c} />,
-  batface: (c) => <Stamp name="batface" className={c} />,
-  skeleton: (c) => <Stamp name="skeleton" className={c} />,
-  elvira: (c) => <Stamp name="elvira" className={c} />,
-};
 
 const FILTERS: { id: '' | ArtKind; label: string }[] = [
   { id: '', label: 'All' },
@@ -37,7 +17,7 @@ const FILTERS: { id: '' | ArtKind; label: string }[] = [
 
 function Piece({ p, big = false }: { p: ArtPiece; big?: boolean }) {
   if (p.src) return <img src={p.src} alt={p.title} loading={big ? 'eager' : 'lazy'} className="piece-img" />;
-  return <>{PH[p.placeholder ?? 'moth'](`piece-svg ph-${p.placeholder ?? 'moth'}`)}</>;
+  return <span className="piece-blank" role="img" aria-label={`${p.kind} placeholder: artwork coming soon`}><span className="caps">your {p.kind === 'drawing' ? 'drawing' : p.kind} here</span></span>;
 }
 
 export default function Cabinet({ items }: { items: ArtPiece[] }) {
