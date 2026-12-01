@@ -83,7 +83,7 @@ Objetivo: ver `develop` en una URL de vista previa y `main` en `arcanasacra.net`
 
 ## Pendiente de la sesión 2026-11-27 (siguiente sesión)
 - [x] P.1 Polilla de la portada: elegida **Saturnia pyri** (Descouens, CC BY-SA 4.0), fija; código de prueba `?moth=` y Brahmaea retirados (2026-11-30). · *Dueño*: Ann.
-- [ ] P.2 Bola de cristal: roja (4) es la predeterminada, `?ball=3` la otra; origen Pinterest sin confirmar (anotar en LICENCIAS.md). Decidir si pulir el montaje, usar 1/2 sin montar o buscar una real. · *Dueño*: Ann + `image-alchemist`.
+- [ ] P.2 Bola de cristal (Ann acepta el riesgo y publica en main 2026-12-01; sustituir cuando haya una libre): roja (4) es la predeterminada, `?ball=3` la otra; origen Pinterest sin confirmar (anotar en LICENCIAS.md). Decidir si pulir el montaje, usar 1/2 sin montar o buscar una real. · *Dueño*: Ann + `image-alchemist`.
 - [x] P.3 Reparto de puertas: Art = polilla, Code = cartas, About = grimorio, Contact = bola; llaves y daga decorativas (2026-11-30).
 - [ ] P.4 Decoración para las otras páginas (Art, Code, About, Contact) con equivalentes libres a las imágenes de Pinterest de Ann (encaje, cruz, rosario, tijeras, corazones). · *Dueño*: `image-alchemist` + `frontend-artisan`.
 - [ ] P.5 Probar en móvil táctil: grimorio, abanico de la carta de Code, murciélago, llavero. · *Dueño*: `qa-tester`.
