@@ -9,7 +9,7 @@ export const site = {
   github: 'anarquelladas',
   // Pon aquí tus perfiles (o deja la cadena vacía para ocultarlos)
   instagram: '',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/anarquelladas/',
   // Topic que deben tener tus repos para salir en la sección Código
   portfolioTopic: 'portfolio',
   // Ruta a tu retrato dentro de /public (por ejemplo '/retrato.jpg'). Vacío = espejo empañado.
