@@ -62,14 +62,6 @@
 }
 /* modo dia: el texto tenue sobre papel claro se leia mal */
 :root[data-theme='light'] .whisper { opacity: .9; color: var(--ink); }
-/* enlace discreto a la demo de Outfit Oracle, siempre visible (tambien en movil) */
-.demo-link {
-  display: inline-block; margin: 1rem auto 0; font-size: .75rem; letter-spacing: .3em; color: var(--ink-dim);
-  text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .15em; pointer-events: auto;
-  animation: fade 2s ease 3s both;
-}
-.demo-link:hover, .demo-link:focus-visible { color: var(--ink); }
-:root[data-intro='dark'] .demo-link { opacity: 0; pointer-events: none; }
 .eye-wrap { position: relative; width: 30%; margin: 0 auto -1.6rem; z-index: 2; }
 .eye-btn {
   display: block;
