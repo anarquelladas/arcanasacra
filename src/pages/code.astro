@@ -8,14 +8,14 @@ import { site, tools } from '../data/site';
 const { repos, error } = await getRepos();
 const sample = repos.length === 0;
 const tarotUrl = 'https://tarot.arcanasacra.net';
-const outfitUrl = 'https://github.com/anarquelladas/outfit-oracle'; // cambiar por la demo cuando se despliegue
+const outfitUrl = 'https://outfit-oracle-7qv.pages.dev'; // demo; si hay dominio propio, cambiarlo aqui
 if (error) console.warn(`[codigo] No se pudieron leer los repos: ${error}`);
 ---
 <Base title="Code" description="Software projects: TypeScript, React, Python, AI agents and Laravel.">
   <PageHead title="Arcana of Code" kicker="projects">
     <p>Each card is a project. Click one to reveal it.</p>
     <p class="tarot-link"><a href={tarotUrl} target="_blank" rel="noreferrer">Open the tarot study: draw your own cards ↗</a></p>
-    <p class="tarot-link"><a href={outfitUrl} target="_blank" rel="noreferrer">Meet the outfit oracle: a closet with an AI stylist ↗</a></p>
+    <p class="tarot-link"><a href={outfitUrl} target="_blank" rel="noreferrer">Try the outfit oracle: a closet with an AI stylist ↗</a></p>
   </PageHead>
 
   <ul class="botica" aria-label="Tools">
