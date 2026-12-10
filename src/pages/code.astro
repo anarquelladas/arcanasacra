@@ -8,12 +8,14 @@ import { site, tools } from '../data/site';
 const { repos, error } = await getRepos();
 const sample = repos.length === 0;
 const tarotUrl = 'https://tarot.arcanasacra.net';
+const outfitUrl = 'https://outfitoracle.arcanasacra.net';
 if (error) console.warn(`[codigo] No se pudieron leer los repos: ${error}`);
 ---
 <Base title="Code" description="Software projects: TypeScript, React, Python, AI agents and Laravel.">
   <PageHead title="Arcana of Code" kicker="projects">
     <p>Each card is a project. Click one to reveal it.</p>
     <p class="tarot-link"><a href={tarotUrl} target="_blank" rel="noreferrer">Open the tarot study: draw your own cards ↗</a></p>
+    <p class="tarot-link"><a href={outfitUrl} target="_blank" rel="noreferrer">Try the outfit oracle: a closet with an AI stylist ↗</a></p>
   </PageHead>
 
   <ul class="botica" aria-label="Tools">

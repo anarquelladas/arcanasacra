@@ -10,7 +10,7 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
       <li><a class="plaque" href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>
     ))}
     <li><button class="plaque theme" type="button" aria-label="Switch between day and night"><span class="to-day">☼ Day</span><span class="to-night">☾ Night</span></button></li>
-      <li><button class="plaque sound" type="button" aria-label="Sound" aria-pressed="true"><span class="s-on">♪ Sound</span><span class="s-off">♪ Muted</span></button></li>
+      <li><button class="sound" type="button" aria-label="Sound" aria-pressed="true"><img class="bell v-dark" src="/objetos/bell.webp" alt="" width="26" height="44" draggable="false" /><img class="bell v-light" src="/objetos/ink/bell.webp" alt="" width="26" height="44" draggable="false" /></button></li>
   </ul>
 </nav>
 
@@ -51,9 +51,14 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
   }
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .2rem 2.2rem; }
   .theme { margin-left: .6rem; }
-  .sound .s-off { display: none; }
-  .sound.muted .s-on { display: none; }
-  .sound.muted .s-off { display: inline; opacity: .6; }
+  .sound { background: none; border: 0; padding: .15rem .3rem; cursor: pointer; line-height: 0; position: relative; }
+  .bell { height: 3.2rem; width: auto; transform-origin: 50% 8%; transition: opacity .3s, filter .3s; }
+  .sound:hover .bell, .sound:focus-visible .bell { animation: ring .9s ease-in-out; }
+  .sound:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+  .sound.muted .bell { opacity: .35; filter: grayscale(1); }
+  .sound.muted::after { content: ''; position: absolute; left: 12%; right: 12%; top: 50%; border-top: 1px solid var(--ink); transform: rotate(-52deg); opacity: .8; }
+  @keyframes ring { 0%,100% { transform: rotate(0); } 20% { transform: rotate(14deg); } 40% { transform: rotate(-11deg); } 60% { transform: rotate(7deg); } 80% { transform: rotate(-3deg); } }
+  @media (prefers-reduced-motion: reduce) { .sound:hover .bell, .sound:focus-visible .bell { animation: none; } }
   .theme .to-night { display: none; }
   :global(:root[data-theme='light']) .theme .to-day { display: none; }
   :global(:root[data-theme='light']) .theme .to-night { display: inline; }
