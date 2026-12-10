@@ -66,3 +66,7 @@ Posiciones de ojos e iris en `GAZES` de `Altar.tsx`. El retrato va en left 21.7 
 ## Sesion 2026-11-29 (llaves y daga en linea)
 - scripts/outline.mjs (node+sharp, sin trama): silueta suavizada + contorno interior grueso (dt chamfer), lineas = gris suavizado mucho mas oscuro que su entorno (gl-gs>T), hachuras diagonales; noche variante b = cuerpo hueso con lineas talladas. Fotos en scratchpad src-linea (Special:FilePath con UA generico funciona).
 - rk2001 original es 6647 px: el crop de engrave.mjs (2200,560,980x1330) estaba para version a 4000 px; en outline.mjs crop 3560,1150,1800x1820. Anillo: hramp (sombra en media luna) en vez de hachura por luminancia.
+
+## Sesion 2026-12-04 (2.7.5 candidatas sonido)
+- Candidatas en docs/img/candidatas-sonido/ (CANDIDATAS.md): Walters 54208 campanilla (PD), Rijksmuseum Tafelbel BK-NM-2280/5445 (CC0), Wellcome L0011331 reloj de arena (CC BY 4.0), Walters 54213 campana sacristia (PD). Sin integrar.
+- outline.mjs: CFG no se exporta; trabajar con copia en scratchpad (import sharp via dist/index.cjs; el check de main usa endsWith del nombre). Fondos grises con sombra proyectada: thr 85. Fondo azul degradado (Walters 5479) falla. Rijksmuseum tafelbel: busqueda "tafelbel Rijksmuseum" en Commons da muchas CC0.
