@@ -68,7 +68,7 @@ Objetivo: ver `develop` en una URL de vista previa y `main` en `arcanasacra.net`
 - [x] 2.7.2 Portada: tras la intro el candelabro es el interruptor de tema (encendido = día, apagado = noche), sincronizado con el botón de la cabecera y `localStorage['as-theme']`. Visible también en móvil. · `Altar.tsx`.
 - [x] 2.7.3 Llamas en tinta del tema (sin naranjas) y humo en canvas que ondea en sentido contrario al arrastre, con inercia. · `Smoke.tsx`, `Stamp.tsx`, `global.css`.
 - [x] 2.7.4 Sonido: módulo `src/lib/sound.ts` (WebAudio sintetizado, silencio recordado, nada suena antes del primer gesto), interruptor "Sound" en la cabecera y sonidos en la portada. Definidos `paper`, `seal-break`, `envelope-open` para la carta de About. · `sound.ts`, `Nav.astro`, `Altar.tsx`.
-- [ ] 2.7.5 `art-director`: valorar el interruptor de sonido (hoy texto "♪ Sound" como la pestaña de tema); sustituirlo por un objeto (campana, reloj de arena…) con `image-alchemist`. Ajustar a oído el timbre y volumen de los sonidos.
+- [~] 2.7.5 Interruptor de sonido sustituido por una campanilla italiana (Walters 54208, PD; `bell.webp`, tiembla al pasar, tachada y apagada en silencio). Pendiente: ajustar a oído timbre y volumen.
 - [ ] 2.7.6 `qa-tester`: probar la intro en móvil táctil real (el candelabro queda al final de la página; la pista es fija abajo) y teclado (Tab hasta el candelabro).
 - [x] 2.7.7 Carta de About (en `about.astro`, no en `Letter.tsx`, que es el sobre de Contact) convertida en sobre interactivo `AboutLetter.tsx`; sonidos en About, Contact, gabinete y tarot.
 - [x] 2.8.1 `frontend-artisan`: en la portada de dia (1440), las gotas de sangre tapan los enlaces de la cabecera. (QA 2026-11-26 ronda 2)
