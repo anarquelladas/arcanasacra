@@ -22,17 +22,15 @@
 }
 
 .arcano {
-  --tx: 0deg; --ty: 0deg; --gx: 50%; --gy: 50%;
+  --gx: 50%; --gy: 50%;
   width: clamp(210px, 22vw, 250px);
   aspect-ratio: 120 / 190;
   position: relative;
   animation: deal .8s var(--ease) both;
   animation-delay: calc(var(--i) * 90ms + .2s);
   transition: transform .5s var(--ease);
-  transform: rotateX(var(--tx)) rotateY(var(--ty));
   transform-style: preserve-3d;
 }
-.arcano:hover { transform: translateY(-6px) rotateX(var(--tx)) rotateY(var(--ty)); }
 .shuffling .arcano { animation: gather .55s var(--ease) forwards; }
 @keyframes deal { from { opacity: 0; transform: translate(-30vw, 30px) rotate(-30deg); } }
 @keyframes gather { to { transform: translate(0, 40px) rotate(calc(var(--i) * 7deg - 10deg)) scale(.7); opacity: 0; } }

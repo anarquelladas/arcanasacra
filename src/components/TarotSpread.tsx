@@ -33,19 +33,14 @@ const pretty = (s: string) => s.replace(/[-_]+/g, ' ');
 
 function Card({ repo, index, open, onToggle }: { repo: Repo; index: number; open: boolean; onToggle: () => void }) {
   const el = useRef<HTMLDivElement>(null);
+  // La carta NO se inclina ni se levanta al pasar el cursor: si se mueve bajo el puntero, cuesta apuntar. Solo el brillo sigue al cursor.
   const tilt = (e: React.PointerEvent) => {
     if (e.pointerType !== 'mouse') return;
     const r = el.current!.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
     const y = (e.clientY - r.top) / r.height - 0.5;
-    el.current!.style.setProperty('--tx', `${(-y * 14).toFixed(2)}deg`);
-    el.current!.style.setProperty('--ty', `${(x * 16).toFixed(2)}deg`);
     el.current!.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`);
     el.current!.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`);
-  };
-  const reset = () => {
-    el.current?.style.setProperty('--tx', '0deg');
-    el.current?.style.setProperty('--ty', '0deg');
   };
   const numeral = ROMAN[(index + 1) % ROMAN.length];
   return (
@@ -54,7 +49,6 @@ function Card({ repo, index, open, onToggle }: { repo: Repo; index: number; open
       className={`arcano ${open ? 'open' : ''}`}
       style={{ ['--i' as string]: index }}
       onPointerMove={tilt}
-      onPointerLeave={reset}
     >
       <div className="spin">
         <button className="side back" onClick={onToggle} aria-expanded={open} aria-label={`Reveal ${pretty(repo.name)}`}>
