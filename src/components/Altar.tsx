@@ -228,6 +228,7 @@ export default function Altar() {
         <p className="tagline">tattoo, drawing &amp; code</p>
         <span className="rule" aria-hidden="true" />
         <p className="whisper caps">move the objects · some open doors</p>
+        <a className="demo-link caps" href="https://outfitoracle.arcanasacra.net" target="_blank" rel="noreferrer">new: an AI stylist for your closet ↗</a>
       </header>
 
       {intro && hint && <p className="intro-hint caps" role="status"><span className="h-mouse">click</span><span className="h-touch">tap</span> the candelabrum to light it</p>}
