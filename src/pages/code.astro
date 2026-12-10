@@ -8,7 +8,7 @@ import { site, tools } from '../data/site';
 const { repos, error } = await getRepos();
 const sample = repos.length === 0;
 const tarotUrl = 'https://tarot.arcanasacra.net';
-const outfitUrl = 'https://outfit-oracle-7qv.pages.dev'; // demo; si hay dominio propio, cambiarlo aqui
+const outfitUrl = 'https://outfitoracle.arcanasacra.net';
 if (error) console.warn(`[codigo] No se pudieron leer los repos: ${error}`);
 ---
 <Base title="Code" description="Software projects: TypeScript, React, Python, AI agents and Laravel.">
