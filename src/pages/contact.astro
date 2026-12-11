@@ -1,11 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
 import Letter from '../components/Letter';
 import { site } from '../data/site';
 ---
 <Base title="Contact" description="Write to me for tattoo bookings, drawing commissions or job offers.">
-  <PageHead title="Correspondence" kicker="contact" />
-  <Letter client:visible email={site.email} github={site.github} instagram={site.instagram} linkedin={site.linkedin} />
+  <div class="contact-grid">
+    <header class="contact-head">
+      <p class="kicker caps">contact</p>
+      <h1>Correspondence</h1>
+      <span class="rule" aria-hidden="true"></span>
+    </header>
+    <Letter client:visible email={site.email} github={site.github} instagram={site.instagram} linkedin={site.linkedin} />
+  </div>
   <noscript><p style="text-align:center"><a href={`mailto:${site.email}`}>{site.email}</a></p></noscript>
 </Base>
+
+<style>
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    --cw: min(900px, calc(50vw - clamp(1.25rem, 4vw, 4rem) - 1rem));
+    align-items: start; justify-content: center;
+    margin: 0 auto; padding: 1rem clamp(1.25rem, 4vw, 4rem) 0;
+  }
+  .contact-head { text-align: center; margin-top: calc(var(--cw) * .2); position: sticky; top: 1rem; }
+  .kicker { margin: 0 0 1rem; color: var(--ink-dim); letter-spacing: .42em; font-size: .85rem; }
+  h1 {
+    margin: 0; font-weight: 400; font-family: var(--script);
+    font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.6;
+    animation: ink 1.4s var(--ease) both;
+  }
+  .rule { display: block; width: 140px; height: 1px; margin: 1rem auto; background: linear-gradient(90deg, transparent, var(--ink-dim), transparent); }
+  /* el sobre (y la carta abierta) caben en una pantalla sin scroll */
+  .contact-grid :global(.mail) { --w: var(--cw); margin-bottom: 4rem; justify-self: end; }
+  @media (max-width: 760px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-head { margin-top: 0; position: static; }
+    .contact-grid :global(.mail) { --w: min(600px, 92vw); margin-bottom: 6rem; }
+  }
+  @keyframes ink { from { filter: blur(10px); opacity: 0; } }
+</style>
