@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { ArtKind, ArtPiece } from '../data/art';
+import { frames, type FrameId } from '../data/frames';
 import { playSound } from '../lib/sound';
 import { CandelabrumStamp, DaggerStamp, MothStamp, Stamp } from './Stamp';
 import './cabinet.css';
@@ -14,6 +15,37 @@ const FILTERS: { id: '' | ArtKind; label: string }[] = [
   { id: 'drawing', label: 'Drawings' },
   { id: 'flash', label: 'Flash' },
 ];
+
+// Pared de marcos: cada hueco (x, y, ancho) esta en unidades de un lienzo de 1180 x 900; las piezas se reparten por orden
+// y cada 8 empieza otra pared. Para cambiar la composicion basta con mover estos numeros.
+const WALL = { w: 1180, h: 900 };
+const HANG: { f: FrameId; x: number; y: number; w: number; r: number }[] = [
+  { f: 'peltre', x: 0, y: 50, w: 230, r: -1.5 },
+  { f: 'rococo', x: 255, y: 0, w: 330, r: 1 },
+  { f: 'leopardo', x: 615, y: 40, w: 380, r: -1 },
+  { f: 'hierro', x: 985, y: 5, w: 195, r: 2 },
+  { f: 'plumas', x: 15, y: 530, w: 290, r: 1.5 },
+  { f: 'terciopelo', x: 325, y: 450, w: 275, r: -1.5 },
+  { f: 'calaveras', x: 640, y: 420, w: 340, r: 1 },
+  { f: 'madera', x: 960, y: 290, w: 215, r: -2 },
+];
+
+function Framed({ p, slot }: { p: ArtPiece; slot: (typeof HANG)[number] }) {
+  const fr = frames[slot.f];
+  const [l, t, r, b] = fr.hole;
+  const pct = (v: number) => `${(v * 100).toFixed(2)}%`;
+  return (
+    <>
+      <span
+        className={`opening ${fr.round ? 'round' : ''}`}
+        style={{ left: pct(l - 0.006), top: pct(t - 0.006), width: pct(r - l + 0.012), height: pct(b - t + 0.012) }}
+      >
+        <Piece p={p} />
+      </span>
+      <img className="frame-img" src={`/marcos/${slot.f}.webp`} alt="" width={fr.w} height={fr.h} loading="lazy" decoding="async" />
+    </>
+  );
+}
 
 function Piece({ p, big = false }: { p: ArtPiece; big?: boolean }) {
   if (p.src) return <img src={p.src} alt={p.title} loading={big ? 'eager' : 'lazy'} className="piece-img" />;
@@ -65,29 +97,33 @@ export default function Cabinet({ items }: { items: ArtPiece[] }) {
         ))}
       </div>
 
-      <div className="frame">
-        <div className="shelves">
-          {items.map((p, i) => {
+      {Array.from({ length: Math.ceil(items.length / HANG.length) }, (_, wall) => (
+        <div className="wall" key={wall} style={{ aspectRatio: `${WALL.w} / ${WALL.h}` }}>
+          {items.slice(wall * HANG.length, (wall + 1) * HANG.length).map((p, k) => {
+            const i = wall * HANG.length + k;
+            const slot = HANG[k];
+            const fr = frames[slot.f];
             const hidden = !!kind && p.kind !== kind;
             return (
               <button
                 key={i}
-                className={`cubby s-${p.size} ${hidden ? 'veiled' : ''}`}
+                className={`hung f-${slot.f} ${hidden ? 'veiled' : ''}`}
                 onClick={() => { if (!hidden) { playSound('drawer'); setSel(i); } }}
                 tabIndex={hidden ? -1 : 0}
                 aria-hidden={hidden}
                 aria-label={`${p.title} (${p.kind})`}
-                style={{ ['--d' as string]: `${(i % 5) * 60}ms` }}
+                style={{
+                  left: `${(slot.x / WALL.w) * 100}%`, top: `${(slot.y / WALL.h) * 100}%`, width: `${(slot.w / WALL.w) * 100}%`,
+                  aspectRatio: `${fr.w} / ${fr.h}`, ['--rot' as string]: `${slot.r}deg`, ['--d' as string]: `${(i % 5) * 60}ms`,
+                }}
               >
-                <span className="item"><Piece p={p} /></span>
+                <Framed p={p} slot={slot} />
                 <span className="label">{p.title}</span>
-                <span className="glass" aria-hidden="true" />
-                <span className="curtain" aria-hidden="true" />
               </button>
             );
           })}
         </div>
-      </div>
+      ))}
 
       {cur && (
         <div className="vitrine" role="dialog" aria-modal="true" aria-label={cur.title} onClick={closeViewer}>

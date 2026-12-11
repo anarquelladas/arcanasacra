@@ -164,3 +164,38 @@
 
 .piece-blank { display: grid; place-items: center; width: 78%; height: 78%; min-height: 120px; margin: auto; border: 1px dashed var(--ink-dim); outline: 1px solid var(--ink-dim); outline-offset: 5px; color: var(--ink-dim); text-align: center; padding: 1rem; }
 .piece-blank .caps { font-size: .72rem; letter-spacing: .26em; }
+
+
+/* pared de marcos: cada marco es una foto recortada; la pieza se ve por su abertura */
+.wall { position: relative; width: 100%; margin: 0 auto 2rem; }
+.hung {
+  position: absolute; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  transform: rotate(var(--rot)); transform-origin: 50% 8%;
+  transition: transform .7s var(--ease), opacity .8s, filter .8s;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .55));
+}
+.hung:hover, .hung:focus-visible { transform: rotate(0deg) translateY(-6px) scale(1.02); z-index: 3; }
+.hung .frame-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 1; }
+.hung .opening {
+  position: absolute; z-index: 0; overflow: hidden; display: grid; place-items: center;
+  background: var(--surface); box-shadow: inset 0 0 18px rgba(0, 0, 0, .75);
+}
+.hung .opening.round { border-radius: 50%; }
+.hung .opening .piece-img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+.hung .opening .piece-blank { width: 100%; height: 100%; min-height: 0; margin: 0; border: 0; outline: 0; padding: .4rem; }
+.hung .opening .piece-blank .caps { font-size: clamp(.5rem, 1.1vw, .72rem); letter-spacing: .2em; }
+.hung .label {
+  position: absolute; left: 50%; top: 100%; transform: translate(-50%, 4px); z-index: 2;
+  font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--ink-dim); white-space: nowrap;
+  opacity: 0; transition: opacity .5s, transform .6s var(--ease);
+}
+.hung:hover .label, .hung:focus-visible .label { opacity: 1; transform: translate(-50%, 8px); }
+.hung.veiled { cursor: default; opacity: .12; filter: blur(2px); transition-delay: var(--d); }
+.hung.veiled .label { display: none; }
+@media (max-width: 760px) {
+  .wall { aspect-ratio: auto !important; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 1.6rem 1rem; }
+  .hung { position: relative; left: auto !important; top: auto !important; width: 44% !important; }
+  .hung.f-peltre, .hung.f-terciopelo { width: 36% !important; }
+  .hung .label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hung, .hung:hover { transition: none; } }
