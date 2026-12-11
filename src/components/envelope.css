@@ -1,0 +1,125 @@
+/* Sobre de Contact con fotos. Todo se mide en funcion de --w (ancho del sobre). */
+.mail {
+  --w: min(640px, 92vw);
+  --hc: calc(var(--w) * 823 / 1300);      /* alto del sobre cerrado */
+  --ho: calc(var(--w) * 1.0513);          /* alto de la foto del sobre abierto (estirada para casar con el cerrado) */
+  --flap: calc(var(--ho) * .398);         /* lo que sobresale la solapa levantada */
+  --drop: calc(var(--w) * .6);           /* cuanto baja el sobre al abrirse */
+  --rise: calc(var(--w) * .1);            /* donde asoma la carta dentro del sobre */
+  --ease2: cubic-bezier(.45, .05, .25, 1);
+  position: relative;
+  width: var(--w);
+  height: var(--hc);
+  margin: 0 auto 6rem;
+  container-type: inline-size;
+  transition: height 1.2s var(--ease2) .75s;
+}
+.mail.open { height: calc(var(--hc) + var(--drop)); transition-delay: .2s; }
+
+.group {
+  position: absolute; inset: 0 0 auto 0; height: var(--hc);
+  transition: transform 1.1s var(--ease2) .85s;
+  filter: drop-shadow(0 18px 20px rgba(0,0,0,.5));
+}
+.open .group { transform: translateY(var(--drop)); transition-delay: .55s; }
+
+.group img { display: block; user-select: none; -webkit-user-drag: none; }
+.back, .flapup, .front {
+  position: absolute; left: 0; width: 100%; height: var(--ho);
+  top: calc(var(--flap) * -1);
+}
+.back { clip-path: inset(39.8% 0 1.4% 0); }                       /* solo el cuerpo */
+.front { clip-path: polygon(0 39.8%, 10% 41.6%, 40% 66%, 60.8% 66%, 90% 41.6%, 100% 39.8%, 100% 98.6%, 0 98.6%); }
+.flapup {
+  clip-path: inset(0 0 60.2% 0);                               /* solo la solapa */
+  transform-origin: 50% 39.8%;
+  transform: perspective(1400px) rotateX(88deg);
+  opacity: 0;
+  transition: transform .8s var(--ease2) 1.35s, opacity .01s 2.15s;
+}
+.open .flapup { transform: perspective(1400px) rotateX(0); opacity: 1; transition: transform .85s var(--ease2) .25s, opacity .01s .25s; }
+
+.closed {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  transition: opacity .45s ease 1.95s;
+}
+.open .closed { opacity: 0; pointer-events: none; transition-delay: .3s; }
+
+/* la carta vive dentro del grupo, recortada por debajo del sobre */
+.letterclip { position: absolute; left: 0; right: 0; top: 0; height: var(--hc); clip-path: inset(-200% 0 5% 0); }
+.letter {
+  position: absolute; left: 2.5%; right: 2.5%; top: var(--rise);
+  height: calc(var(--w) * .8);
+  padding: calc(var(--w) * .05) calc(var(--w) * .06) calc(var(--w) * .035);
+  color: var(--ink-dark);
+  background: url('/tex/paper.webp') 40% 30% / 280px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.3), 0 8px 22px rgba(0,0,0,.35);
+  font-size: clamp(.78rem, 3.7cqw, 1.25rem);
+  line-height: 1.42;
+  filter: saturate(.55) brightness(.98);   /* papel igual de apagado que el sobre */
+  transform: translateY(0);
+  transition: transform 1.1s var(--ease2) 0s;
+}
+.open .letter { transform: translateY(calc((var(--drop) + var(--rise)) * -1)); transition-delay: 1.15s; }
+.letter .dear { margin: 0 0 .2em; font-family: var(--script); font-size: 2em; line-height: 1.5; }
+.letter .lead { margin: 0 0 .7em; }
+.letter dl { display: grid; grid-template-columns: auto 1fr; gap: .3em 1em; margin: 0 0 .8em; align-items: baseline; }
+.letter dt { font-family: var(--caps); letter-spacing: .18em; opacity: .6; font-size: .8em; }
+.letter dd { margin: 0; display: flex; flex-wrap: wrap; gap: .2em .8em; align-items: baseline; }
+.letter a { color: var(--ink-dark); text-decoration-thickness: .5px; text-underline-offset: 3px; }
+.letter a:hover { opacity: .6; }
+.copy {
+  font-family: var(--caps); font-size: .78em; letter-spacing: .1em;
+  background: none; border: 1px solid var(--ink-dark); color: var(--ink-dark);
+  padding: .05em .55em; cursor: pointer; border-radius: 2px;
+}
+.copy:hover { background: var(--ink-dark); color: var(--paper); }
+.letter .ps { margin: 0; font-style: italic; font-size: .92em; }
+
+/* lacre: dos mitades que se rompen */
+.seal-btn {
+  position: absolute; left: 50%; top: 59.6%;
+  width: 19%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  padding: 0; border: 0; background: none; cursor: pointer;
+  z-index: 5;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,.55));
+  animation: pulse 2.6s ease-in-out infinite;
+}
+.seal-btn:hover { animation: shake .4s ease-in-out infinite; }
+.seal-btn .half {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  transition: transform .9s cubic-bezier(.5, 0, .7, 1) 1.7s, opacity .6s ease 1.9s;
+}
+.seal-btn .half.l { clip-path: polygon(0 0, 52% 0, 44% 30%, 56% 55%, 46% 100%, 0 100%); }
+.seal-btn .half.r { clip-path: polygon(52% 0, 100% 0, 100% 100%, 46% 100%, 56% 55%, 44% 30%); }
+.open .seal-btn { animation: none; cursor: default; }
+.open .seal-btn .half { transition-delay: 0s; }
+.open .seal-btn .half.l { transform: translate(-60%, 160%) rotate(-70deg); opacity: 0; }
+.open .seal-btn .half.r { transform: translate(60%, 170%) rotate(80deg); opacity: 0; }
+@keyframes pulse { 50% { transform: translate(-50%, -50%) scale(1.03); } }
+@keyframes shake {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0); }
+  25% { transform: translate(-50%, -50%) rotate(-6deg); }
+  75% { transform: translate(-50%, -50%) rotate(6deg); }
+}
+
+.hint {
+  position: absolute; top: calc(var(--hc) + 1.4rem); left: 0; right: 0; margin: 0;
+  text-align: center; font-family: var(--caps); letter-spacing: .3em; color: var(--ink-dim); font-size: .85rem;
+  transition: opacity .4s; animation: beckon 3s ease-in-out infinite;
+}
+.open .hint { opacity: 0; }
+@keyframes beckon { 50% { transform: translateY(5px); } }
+.reseal {
+  position: absolute; top: calc(var(--hc) + var(--drop) + 1.2rem); left: 50%; transform: translateX(-50%);
+  background: none; border: 0; color: var(--ink-dim); font-family: var(--serif); font-style: italic; font-size: 1rem;
+  cursor: pointer; animation: fade 1s ease 2.4s both;
+}
+.reseal:hover { color: var(--ink); }
+@keyframes fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mail, .group, .flapup, .closed, .letter, .seal-btn .half { transition-duration: .01s !important; transition-delay: 0s !important; }
+  .seal-btn, .hint, .reseal { animation: none !important; }
+}

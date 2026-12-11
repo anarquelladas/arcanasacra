@@ -1,81 +1,72 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import { Stamp } from '../components/Stamp';
-import AboutLetter from '../components/AboutLetter';
-import { WaxSeal } from '../components/engravings/Objects';
+import MirrorReveal from '../components/MirrorReveal';
 import { site } from '../data/site';
+
+const links = [
+  { href: '/art/', label: 'see the cabinet' },
+  { href: '/code/', label: 'see the arcana' },
+  { href: '/contact/', label: 'write to me' },
+];
 ---
 <Base title="About">
-  <PageHead title="Behind the Mirror" kicker="about" />
+  <div class="about-grid">
+  <header class="about-head">
+    <p class="kicker caps">about</p>
+    <h1>Behind the Mirror</h1>
+    <span class="rule" aria-hidden="true"></span>
+    <p class="breathe">breathe on the glass &mdash; move your cursor over the mirror</p>
+    <nav class="about-paths" aria-label="Continue">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+  </header>
 
-  <section class="retrato">
-    <div class="mirror-wrap">
-      {site.portrait
-        ? <img class="portrait" src={site.portrait} alt={`Portrait of ${site.author}`} />
-        : <Stamp name="mirror" className="mirror" />}
-    </div>
-
-    <AboutLetter client:load greeting={`Hello, I'm ${site.author}.`}>
-    <article class="carta">
-      <svg class="sello" viewBox="0 0 60 60" aria-hidden="true"><WaxSeal cx={30} cy={30} r={22} /></svg>
-      <p class="saludo">Hello, I'm {site.author}.</p>
-      <p>
-        By day I write code: I work with <b>Laravel and PHP</b>, and outside work I'm diving deep into{' '}
-        <b>TypeScript, React and Python</b>, above all to build <b>AI agents</b> that do real things.
-      </p>
-      <p>
-        By night I draw. <i>Arcana Sacra</i> is the name I keep my engravings, flash designs and first tattoos under:
-        death's-head moths, daggers, crystal balls, poison bottles, watching eyes. A little witch, a little vampire.
-      </p>
-      <p>
-        This site is both of those at once, and one of my projects too: it is handmade with Astro, TypeScript and React,
-        and it publishes itself from GitHub.
-      </p>
-      <p class="firma">{site.author}</p>
-      <div class="sendas">
-        <a href="/art/">see the cabinet</a>
-        <a href="/code/">see the arcana</a>
-        <a href="/contact/">write to me</a>
-      </div>
-    </article>
-    </AboutLetter>
-  </section>
+  <MirrorReveal client:load links={[]}>
+    <p class="saludo">Hello, I'm {site.author}.</p>
+    <p>
+      By day I write code:<br class="lb" />
+      <b>Laravel and PHP</b>, and lately<br class="lb" />
+      <b>TypeScript, React and Python</b><br class="lb" />
+      to build <b>AI agents</b>.
+    </p>
+    <p>
+      By night I focus on my art,<br class="lb" />
+      my content and the occult,<br class="lb" />
+      as <i>Arcana Sacra</i>.<br class="lb" />
+      A little witch,<br class="lb" />
+      a little vampire.
+    </p>
+  </MirrorReveal>
+  </div>
 </Base>
 
 <style>
-  .retrato {
-    display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 560px);
-    gap: 3rem; justify-content: center; align-items: center;
-    padding: 0 1.25rem 6rem;
+  .about-grid {
+    display: grid; grid-template-columns: minmax(260px, 1fr) auto; gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: start; justify-content: center;
+    max-width: 1400px; margin: 0 auto; padding: 7.5rem 1.25rem 0;
   }
-  .mirror-wrap { position: relative; justify-self: center; width: min(220px, 50vw); }
-  :global(.mirror) { width: 100%; height: auto; display: block; transform-origin: 50% 8%; animation: sway 9s ease-in-out infinite; filter: drop-shadow(0 14px 14px rgba(0,0,0,.6)); }
-  .portrait { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--ink-dim); }
-  @keyframes sway { 50% { transform: rotate(-1.5deg); } }
-  @keyframes sweep { 0%, 55% { transform: translateX(-90px); } 85%, 100% { transform: translateX(90px); } }
-  :global(.glimmer) { position: absolute; width: 20px; height: 20px; animation: tw 3.5s ease-in-out infinite; }
-  :global(.g1) { top: 12%; right: 4%; }
-  :global(.g2) { top: 42%; left: 2%; animation-delay: 1.6s; width: 14px; height: 14px; }
-  @keyframes tw { 0%, 100% { transform: scale(.3); opacity: .2; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
-
-  .carta {
-    position: relative;
-    padding: 2.4rem 2.4rem 2rem;
-    color: var(--ink-dark);
-    background: url('/tex/paper.webp') center / 340px;
-    box-shadow: 0 20px 36px rgba(0,0,0,.55);
-    font-size: 1.12rem; line-height: 1.55;
+  .about-head { text-align: center; position: sticky; top: 0; height: 100svh; margin-top: -7.5rem; display: flex; flex-direction: column; justify-content: center; /* centrado en vertical, fijo al hacer scroll */ }
+  /* cabecera fija en esta pagina; el degradado tapa lo que pasa por debajo */
+  :global(nav.top[aria-label]) { position: fixed; top: 0; left: 0; right: 0; background: linear-gradient(var(--bg) 70%, transparent); }
+  .kicker { margin: 0 0 1rem; color: var(--ink-dim); letter-spacing: .42em; font-size: .85rem; }
+  h1 {
+    margin: 0; font-weight: 400; font-family: var(--script);
+    font-size: clamp(2.2rem, 4vw, 3.6rem); line-height: 1.6;
+    animation: ink 1.4s var(--ease) both;
   }
-  .carta b { font-weight: 400; font-style: italic; }
-  .saludo { font-family: var(--script); font-size: 2.3rem; margin: 0 0 .4em; line-height: 1.5; }
-  .firma { text-align: right; font-family: var(--script); font-size: 2rem; margin: .4em 0 0; line-height: 1.6; }
-  .sello { position: absolute; top: -6px; right: 18px; width: 64px; transform: rotate(14deg); filter: drop-shadow(0 3px 3px rgba(0,0,0,.5)); }
-  .sendas { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: 1rem; font-family: var(--caps); }
-  .sendas a { color: var(--ink-dark); text-decoration: none; border-bottom: .5px solid currentColor; font-size: .85rem; letter-spacing: .14em; }
-  .sendas a:hover { opacity: .6; }
+  .rule { display: block; width: 140px; height: 1px; margin: 1rem auto; background: linear-gradient(90deg, transparent, var(--ink-dim), transparent); }
+  .breathe { color: var(--ink-dim); font-style: italic; margin: 1rem 0 1.2rem; display: none; }
+  .about-paths { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.4rem; font-family: var(--caps); }
+  .about-paths a { color: var(--ink); text-decoration: none; border-bottom: .5px solid var(--ink-dim); font-size: .95rem; letter-spacing: .16em; padding-bottom: 2px; }
+  .about-paths a:hover { color: var(--ink-dim); }
+  @media (hover: hover) and (min-width: 761px) { .breathe { display: block; } }
   @media (max-width: 760px) {
-    .retrato { grid-template-columns: 1fr; gap: 2rem; }
-    .carta { padding: 2rem 1.4rem 1.6rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-head { position: static; height: auto; margin-top: 0; }
+    :global(nav.top[aria-label]) { position: relative; background: none; }
+    .about-grid { padding-top: 1rem; }
+    .about-paths { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: .6rem 1.6rem; margin-bottom: 1rem; }
   }
+  @keyframes ink { from { filter: blur(10px); opacity: 0; } }
 </style>
