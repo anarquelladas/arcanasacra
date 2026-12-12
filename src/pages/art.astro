@@ -10,3 +10,15 @@ import { art } from '../data/art';
   </PageHead>
   <Cabinet client:visible items={art} />
 </Base>
+
+<style is:global>
+  /* papel pintado victoriano (damasco) detras de la pared de marcos; la vineta de global.css lo oscurece en los bordes */
+  body {
+    background:
+      linear-gradient(rgba(8, 4, 5, .22), rgba(8, 4, 5, .22)),
+      #1c0a0e url('/tex/damasco.webp') 0 0 / 900px repeat;
+  }
+  :root[data-theme='light'] body {
+    background: #e8ddc6 url('/tex/damasco-claro.webp') 0 0 / 900px repeat;
+  }
+</style>

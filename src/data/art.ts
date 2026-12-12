@@ -27,4 +27,10 @@ export const art: ArtPiece[] = [
   { title: 'Flash · coming soon', kind: 'flash', size: 'tall', note: soon },
   { title: 'Tattoo · coming soon', kind: 'tattoo', size: 'wide', note: soon },
   { title: 'Drawing · coming soon', kind: 'drawing', size: 'm', note: soon },
+  { title: 'Flash · coming soon', kind: 'flash', size: 'tall', note: soon },
+  { title: 'Tattoo · coming soon', kind: 'tattoo', size: 'wide', note: soon },
+  { title: 'Drawing · coming soon', kind: 'drawing', size: 'm', note: soon },
+  { title: 'Tattoo · coming soon', kind: 'tattoo', size: 'tall', note: soon },
+  { title: 'Flash · coming soon', kind: 'flash', size: 'tall', note: soon },
+  { title: 'Drawing · coming soon', kind: 'drawing', size: 'm', note: soon },
 ];
