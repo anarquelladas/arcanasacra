@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import './mirror-reveal.css';
 
 // Espejo antiguo de About. El texto esta escrito en la luna, casi invisible, como vaho:
@@ -16,6 +16,8 @@ export default function MirrorReveal({ children, links }: { children: ReactNode;
   const raf = useRef(0);
   const lure = useRef<HTMLDivElement>(null); // brillo-guia que se mueve solo hasta que el visitante toca el espejo
   const auto = useRef(false);
+  const [open, setOpen] = useState(false); // solo cuenta en movil/tactil: toque = luna iluminada y texto visible
+  useEffect(() => { if (reduced()) setOpen(true); }, []);
 
   const paint = () => {
     const el = writing.current;
@@ -113,11 +115,12 @@ export default function MirrorReveal({ children, links }: { children: ReactNode;
 
   return (
     <section className="mirror-reveal">
-      <div className="mirror" onPointerMove={move} onPointerLeave={leave} onPointerDown={move}>
+      <div className={`mirror${open ? ' open' : ''}`} onPointerMove={move} onPointerLeave={leave} onPointerDown={move}>
         <img className="mirror-img mirror-dark" src="/objetos/mirror-gold.webp" alt="" width={900} height={1234} decoding="async" />
         <img className="mirror-img mirror-light" src="/objetos/mirror-light.webp" alt="" width={900} height={1227} decoding="async" />
-        <div className="glass" ref={glass} tabIndex={0} onFocus={focusIn} onBlur={leave} aria-label="About me, written on the mirror">
+        <div className="glass" ref={glass} tabIndex={0} onFocus={focusIn} onBlur={leave} onClick={() => setOpen((o) => !o)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen((o) => !o); } }} aria-label="About me, written on the mirror">
           <div className="writing" ref={writing}>{children}</div>
+          <span className="tap-hint" aria-hidden="true"><span className="tap-orb" />tap the mirror</span>
           <div className="lure" ref={lure} aria-hidden="true"><span className="orb" /><span className="lure-tip">move your cursor</span></div>
         </div>
       </div>

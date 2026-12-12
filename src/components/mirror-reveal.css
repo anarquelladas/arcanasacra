@@ -96,18 +96,42 @@
   .writing { color: var(--glass-ink); background: none; -webkit-background-clip: border-box; background-clip: border-box; opacity: .92; }
   .mirror-hint { display: none; }
 }
+.tap-hint { display: none; }
 @media (hover: none), (max-width: 760px) {
   .mirror-hint { display: none; }
-  .writing .lb { display: none; }
-  .mirror { width: min(560px, 92vw); }
-  .glass {
-    position: static; width: auto; height: auto; border-radius: 0; overflow: visible;
-    display: block; margin: .6rem auto 0; padding: 1.6rem 1.5rem 1.4rem;
-    background: var(--glass-bg); border: 1px solid var(--gold-deep); box-shadow: 0 14px 28px rgba(0,0,0,.45); outline-offset: 4px;
-    width: min(560px, 92vw);
+  .mirror-reveal { padding: 0 0 1.5rem; }
+  .mirror { width: min(680px, 100vw); }
+  /* la luna sigue siendo el ovalo del espejo; el texto sale al tocarla */
+  .glass { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .9s ease, box-shadow .9s ease; }
+  .writing { font-size: 3.7cqw; line-height: 1.5; font-style: italic; background: none; -webkit-background-clip: border-box; background-clip: border-box;
+    color: transparent; transition: color 1s ease; }
+  .writing { display: flex; flex-direction: column; justify-content: center; padding: 4% 0 0; }
+  .writing .saludo { margin-top: 0; font-size: .95em; margin-bottom: .7em; }
+  .writing p { margin-bottom: 1em; }
+  .writing .firma { font-size: 1.2em; }
+  .mirror.open .writing { color: var(--glass-ink); }
+  /* luna iluminada al tocar */
+  .mirror.open .glass {
+    background: radial-gradient(ellipse at 50% 45%, rgba(255, 244, 214, .30), rgba(255, 244, 214, .12) 75%, rgba(255, 244, 214, .06));
+    box-shadow: 0 0 5cqw 1cqw color-mix(in srgb, var(--glass-ink) 35%, transparent), inset 0 0 8cqw color-mix(in srgb, var(--glass-ink) 22%, transparent);
   }
-  .glass:focus-visible { border-radius: 0; }
-  .writing { font-size: 1.12rem; color: var(--glass-ink); background: none; -webkit-background-clip: border-box; background-clip: border-box; font-style: normal; line-height: 1.55; }
-  .writing .saludo { font-size: 1.8rem; }
-  .writing .firma { font-size: 1.8rem; }
+  :root[data-theme='light'] .mirror.open .glass { background: radial-gradient(ellipse at 50% 45%, rgba(255, 252, 244, .6), rgba(255, 252, 244, .3)); }
+  /* aviso "toca aqui" mientras la luna esta apagada */
+  .tap-hint {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw;
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    font-size: 4.4cqw; font-style: italic; letter-spacing: .05em; color: var(--glass-ink);
+    transition: opacity .6s ease;
+  }
+  .tap-orb { width: 15cqw; height: 15cqw; border-radius: 50%; filter: blur(2px);
+    background: radial-gradient(circle, color-mix(in srgb, var(--glass-ink) 70%, transparent) 0%, color-mix(in srgb, var(--glass-ink) 25%, transparent) 40%, transparent 70%);
+    animation: tap-pulse 2.2s ease-in-out infinite; }
+  .mirror.open .tap-hint { opacity: 0; }
+  .mirror:not(.open) .glass { animation: glass-glow 2.2s ease-in-out infinite; }
+}
+@keyframes tap-pulse { 50% { transform: scale(1.3); opacity: .65; } }
+@keyframes glass-glow { 50% { box-shadow: inset 0 0 7cqw color-mix(in srgb, var(--glass-ink) 20%, transparent); } }
+@media (prefers-reduced-motion: reduce) {
+  .tap-hint { display: none; }
+  .tap-orb, .mirror:not(.open) .glass { animation: none; }
 }
