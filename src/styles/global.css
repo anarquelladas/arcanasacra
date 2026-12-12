@@ -2,6 +2,14 @@
    El archivo actual es la DEMO de uso personal (sin tildes ni eñes);
    para la web pública hace falta la licencia comercial: sustituye el
    archivo por el de la versión completa con el mismo nombre. */
+/* Arcana Smudge: Billa Mount manchurreada (trazo fino entrecortado, tinta irregular).
+   Obra derivada generada con tools/make_smudge_billa.mjs: la licencia de Billa Mount
+   debe permitir modificarla y embeberla en la web. */
+@font-face {
+  font-family: 'Arcana Smudge';
+  src: url('/fonts/arcana-smudge.otf') format('opentype');
+  font-display: swap;
+}
 @font-face {
   font-family: 'Billa Mount';
   src: url('/fonts/billa-mount.ttf') format('truetype');
@@ -26,9 +34,9 @@
   --paper: #d9ccb0;
   --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --caps: 'Cormorant SC', 'Cormorant Garamond', Georgia, serif;
-  --script: 'Billa Mount', 'Ballet', cursive;
-  --script-2: 'Billa Mount', 'Ballet', cursive;
-  --logo: 'Billa Mount', 'Ballet', cursive;
+  --script: 'Arcana Smudge', 'Billa Mount', 'Ballet', cursive;
+  --script-2: 'Arcana Smudge', 'Billa Mount', 'Ballet', cursive;
+  --logo: 'Arcana Smudge', 'Billa Mount', 'Ballet', cursive;
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: dark;
 }

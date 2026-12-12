@@ -20,18 +20,41 @@ const FILTERS: { id: '' | ArtKind; label: string }[] = [
 // y cada 8 empieza otra pared. Para cambiar la composicion basta con mover estos numeros.
 // Reglas de la composicion: tamanos distintos, alturas escalonadas y NUNCA juntos (ni en la pared ni en el orden del movil)
 // dos marcos de la misma familia: metal (peltre, hierro, calaveras), blandos (leopardo, plumas, terciopelo), y los de
-// forma redonda/oval (rococo, hierro, plumas) lo mas separados posible. El orden de la lista es tambien el del movil.
-const WALL = { w: 1180, h: 1070 };
-// Grandes: rococo, terciopelo, madera y plumas. Pequenos: peltre, leopardo, hierro y calaveras. Tres columnas escalonadas.
+// forma redonda/oval (rococo, hierro, plumas, corona, sol), espinas (espinas, corona) y metal tambien plata y calado lo mas separados posible. El orden de la lista es tambien el del movil.
+const WALL = { w: 1180, h: 3513 };
+// Grandes: rococo, terciopelo, madera y plumas. Pequenos: peltre, leopardo, hierro, calaveras... Colocados de forma irregular
+// (ni columnas ni filas), con al menos ~50 unidades de aire entre cualquier par de marcos y colgantes.
 const HANG: { f: FrameId; x: number; y: number; w: number; r: number }[] = [
-  { f: 'leopardo', x: 60, y: 40, w: 300, r: 1.2 },
-  { f: 'hierro', x: 500, y: 10, w: 170, r: 2.5 },
-  { f: 'plumas', x: 800, y: 60, w: 330, r: -1.5 },
-  { f: 'madera', x: 430, y: 240, w: 290, r: -2.2 },
-  { f: 'rococo', x: 20, y: 330, w: 370, r: 1.5 },
-  { f: 'peltre', x: 900, y: 520, w: 150, r: -2 },
-  { f: 'terciopelo', x: 450, y: 590, w: 290, r: 2 },
-  { f: 'calaveras', x: 90, y: 840, w: 250, r: -1 },
+  { f: 'leopardo', x: 920, y: 1981, w: 230, r: 1.2 },
+  { f: 'hierro', x: 425, y: 596, w: 205, r: 2.5 },
+  { f: 'plumas', x: 30, y: 643, w: 340, r: -1.5 },
+  { f: 'madera', x: 487, y: 857, w: 350, r: -2.2 },
+  { f: 'rococo', x: 755, y: 40, w: 340, r: 1.5 },
+  { f: 'peltre', x: 921, y: 2658, w: 180, r: -2 },
+  { f: 'terciopelo', x: 414, y: 1263, w: 350, r: 2 },
+  { f: 'calaveras', x: 40, y: 2018, w: 300, r: -1 },
+  { f: 'espinas', x: 800, y: 565, w: 180, r: 1.5 },
+  { f: 'calado', x: 800, y: 3064, w: 350, r: -1.5 },
+  { f: 'corona', x: 819, y: 1325, w: 290, r: 2 },
+  { f: 'octogono', x: 30, y: 2693, w: 230, r: -1.5 },
+  { f: 'plata', x: 100, y: 40, w: 250, r: -2 },
+  { f: 'sol', x: 505, y: 1799, w: 360, r: 0.5 },
+];
+
+// Cosas colgadas entre los marcos (public/pared), a un tamano parecido al de los marcos. x, y = esquina superior (clavo),
+// w = ancho, r = giro; no reciben clics y se balancean muy poco. En movil no se ven (alli los marcos van en lista).
+// Solo rosas (pocos ramos), velas, objetos witchy y craneos de toro/ciervo; nada de otras flores.
+const DANGLE: { src: string; x: number; y: number; w: number; r: number; d: number }[] = [
+  { src: 'roja-l2', x: 470, y: 71, w: 190, r: -1.5, d: 1.9 },
+  { src: 'blanca-l2', x: 360, y: 2960, w: 190, r: -2, d: 1.1 },
+  { src: 'pentagrama', x: 490, y: 2530, w: 210, r: 4, d: 0.4 },
+  { src: 'atrapasuenos', x: 148, y: 1522, w: 200, r: 2, d: 0 },
+  { src: 'vela-blanca', x: 950, y: 1705, w: 85, r: 0, d: 0 },
+  { src: 'mascara', x: 40, y: 447, w: 220, r: -3, d: 0.6 },
+  { src: 'rosas-negras', x: 220, y: 2335, w: 180, r: 3, d: 0.9 },
+  { src: 'vela-negra', x: 1000, y: 980, w: 100, r: 0, d: 0 },
+  { src: 'craneo-ciervo', x: 59, y: 1115, w: 300, r: 1.5, d: 0.3 },
+  { src: 'craneo-toro', x: 780, y: 2213, w: 290, r: -2, d: 1.2 },
 ];
 
 function Framed({ p, slot }: { p: ArtPiece; slot: (typeof HANG)[number] }) {
@@ -103,6 +126,18 @@ export default function Cabinet({ items }: { items: ArtPiece[] }) {
 
       {Array.from({ length: Math.ceil(items.length / HANG.length) }, (_, wall) => (
         <div className="wall" key={wall} style={{ aspectRatio: `${WALL.w} / ${WALL.h}` }}>
+          {DANGLE.map((o) => (
+            <img
+              key={o.src}
+              className="dangle"
+              src={`/pared/${o.src}.webp`}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              style={{ left: `${(o.x / WALL.w) * 100}%`, top: `${(o.y / WALL.h) * 100}%`, width: `${(o.w / WALL.w) * 100}%`, ['--rot' as string]: `${o.r}deg`, ['--sd' as string]: `${o.d}s` }}
+            />
+          ))}
           {items.slice(wall * HANG.length, (wall + 1) * HANG.length).map((p, k) => {
             const i = wall * HANG.length + k;
             const slot = HANG[k];

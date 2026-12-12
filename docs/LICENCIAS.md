@@ -66,3 +66,8 @@ No se han comprobado una a una las licencias de las dependencias transitivas. La
 ## Marcos del gabinete (Art)
 
 Los 8 marcos de `public/marcos/` (rococo, leopardo, terciopelo, hierro, peltre, plumas, calaveras, madera) estan generados con Gemini (cuenta de Ann) y recortados del fondo verde croma. Pendiente: revisar las condiciones de uso comercial de Gemini. El marco `madera` (madera oscura rota) se genero el 2026-12-12; original en `docs/img/madera/madera-gemini-original.jpeg`, recorte en `tools/cut_madera_gemini.mjs`.
+
+## 2026-12-12 — recursos generados con Gemini y fuente derivada
+
+- Marcos nuevos (`public/marcos/`: espinas, corona, calado, plata, octogono, sol), objetos colgantes de la pared (`public/pared/`: rosas, velas, atrapasueños, pentagrama, máscara, cráneos de ciervo y toro) y el damasco de fondo de Art (`public/tex/damasco*.webp`) están generados con Gemini (cuenta de Ann) y recortados del fondo verde croma. Originales en `docs/img/marcos-gemini/`. Pendiente: revisar las condiciones de uso comercial de Gemini.
+- Fuente **Arcana Smudge** (`public/fonts/arcana-smudge.otf`): versión manchurreada de Billa Mount (trazo fino entrecortado y tinta irregular), generada con `tools/make_smudge_billa.mjs` a partir de `billa-mount.ttf`. Es obra derivada, así que hereda el estado de Billa Mount: hoy es la demo de uso personal (aceptado por Ann, 2026-11-26). Para publicarla con licencia: comprar la licencia comercial, comprobar que permite modificar y embeber la fuente, y regenerar con ese archivo (`node tools/make_smudge_billa.mjs <billa-completa.ttf>`).

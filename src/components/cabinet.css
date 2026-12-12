@@ -203,7 +203,24 @@
   .hung.f-madera { width: 46% !important; }
   .hung.f-rococo { width: 56% !important; }
   .hung.f-plumas { width: 52% !important; }
+  .hung.f-espinas { width: 34% !important; }
+  .hung.f-corona { width: 36% !important; }
+  .hung.f-calado { width: 48% !important; }
+  .hung.f-plata { width: 30% !important; }
+  .hung.f-octogono { width: 28% !important; }
+  .hung.f-sol { width: 50% !important; }
+  .dangle { display: none; }
   .hung:nth-child(even) { margin-top: 1.4rem; }
   .hung .label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hung, .hung:hover { transition: none; } }
+
+/* cosas colgadas entre los marcos: ramos, hierbas, velas, mascara... */
+.dangle {
+  position: absolute; z-index: 2; height: auto; pointer-events: none; user-select: none;
+  transform-origin: 50% 2%; transform: rotate(var(--rot, 0deg));
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .6));
+  animation: sway 7s ease-in-out var(--sd, 0s) infinite alternate;
+}
+@keyframes sway { from { transform: rotate(calc(var(--rot, 0deg) - 1.4deg)); } to { transform: rotate(calc(var(--rot, 0deg) + 1.4deg)); } }
+@media (prefers-reduced-motion: reduce) { .dangle { animation: none; } }
