@@ -62,3 +62,7 @@ No se han comprobado una a una las licencias de las dependencias transitivas. La
 - Pie (`src/layouts/Base.astro`): Elvira con "via Wikimedia Commons, tribute, no endorsement" y nueva línea del marco de Cuvilliés (dominio público).
 - Revisión 2026-11-27 (develop): grimorio (W.539 CC0), llaves (Rijksmuseum CC0), daga (Walters 5177 PD) y murciélagos (Haeckel, Specht PD) coinciden con pie y README; no hacía falta tocar el pie. Nota: el pie ya no lleva la línea de Cuvilliés (marco retirado, no hace falta). Pendientes: ball-3/4 y polillas Brahmaea/Saturnia sin origen.
 - README: Billa Mount en tipografías, IDs de Flickr de las fotos de Elvira, marco `frame.webp` como origen sin confirmar y marco Cuvilliés; quitada la mención a "la figura de About" (ya no existe).
+
+## Marcos del gabinete (Art)
+
+Los 8 marcos de `public/marcos/` (rococo, leopardo, terciopelo, hierro, peltre, plumas, calaveras, madera) estan generados con Gemini (cuenta de Ann) y recortados del fondo verde croma. Pendiente: revisar las condiciones de uso comercial de Gemini. El marco `madera` (madera oscura rota) se genero el 2026-12-12; original en `docs/img/madera/madera-gemini-original.jpeg`, recorte en `tools/cut_madera_gemini.mjs`.

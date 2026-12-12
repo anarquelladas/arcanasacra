@@ -21,16 +21,17 @@ const FILTERS: { id: '' | ArtKind; label: string }[] = [
 // Reglas de la composicion: tamanos distintos, alturas escalonadas y NUNCA juntos (ni en la pared ni en el orden del movil)
 // dos marcos de la misma familia: metal (peltre, hierro, calaveras), blandos (leopardo, plumas, terciopelo), y los de
 // forma redonda/oval (rococo, hierro, plumas) lo mas separados posible. El orden de la lista es tambien el del movil.
-const WALL = { w: 1180, h: 830 };
+const WALL = { w: 1180, h: 1070 };
+// Grandes: rococo, terciopelo, madera y plumas. Pequenos: peltre, leopardo, hierro y calaveras. Tres columnas escalonadas.
 const HANG: { f: FrameId; x: number; y: number; w: number; r: number }[] = [
-  { f: 'peltre', x: 20, y: 40, w: 180, r: -2 },
-  { f: 'leopardo', x: 235, y: 0, w: 400, r: 1.2 },
-  { f: 'hierro', x: 675, y: 75, w: 215, r: 2.5 },
-  { f: 'madera', x: 925, y: 8, w: 200, r: -2.5 },
-  { f: 'terciopelo', x: 690, y: 405, w: 205, r: 2 },
-  { f: 'rococo', x: 25, y: 445, w: 285, r: 1.5 },
-  { f: 'calaveras', x: 335, y: 345, w: 320, r: -1 },
-  { f: 'plumas', x: 925, y: 335, w: 245, r: -1.5 },
+  { f: 'leopardo', x: 60, y: 40, w: 300, r: 1.2 },
+  { f: 'hierro', x: 500, y: 10, w: 170, r: 2.5 },
+  { f: 'plumas', x: 800, y: 60, w: 330, r: -1.5 },
+  { f: 'madera', x: 430, y: 240, w: 290, r: -2.2 },
+  { f: 'rococo', x: 20, y: 330, w: 370, r: 1.5 },
+  { f: 'peltre', x: 900, y: 520, w: 150, r: -2 },
+  { f: 'terciopelo', x: 450, y: 590, w: 290, r: 2 },
+  { f: 'calaveras', x: 90, y: 840, w: 250, r: -1 },
 ];
 
 function Framed({ p, slot }: { p: ArtPiece; slot: (typeof HANG)[number] }) {

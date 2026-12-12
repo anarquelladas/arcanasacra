@@ -10,5 +10,5 @@ export const frames: Record<FrameId, FrameDef> = {
   peltre: { id: 'peltre', w: 900, h: 1751, hole: [0.2089, 0.1354, 0.7911, 0.8926] },
   plumas: { id: 'plumas', w: 900, h: 1099, hole: [0.2711, 0.2247, 0.7589, 0.7853], round: true },
   calaveras: { id: 'calaveras', w: 900, h: 786, hole: [0.1833, 0.1832, 0.8167, 0.8181] },
-  madera: { id: 'madera', w: 900, h: 900, hole: [0.1378, 0.1378, 0.8611, 0.8622] },
+  madera: { id: 'madera', w: 900, h: 901, hole: [0.176, 0.1764, 0.8246, 0.8242] },
 };
