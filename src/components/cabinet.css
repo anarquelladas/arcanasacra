@@ -195,7 +195,15 @@
 @media (max-width: 760px) {
   .wall { aspect-ratio: auto !important; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 1.6rem 1rem; }
   .hung { position: relative; left: auto !important; top: auto !important; width: 44% !important; }
-  .hung.f-peltre, .hung.f-terciopelo { width: 36% !important; }
+  .hung.f-peltre { width: 30% !important; }
+  .hung.f-terciopelo { width: 36% !important; }
+  .hung.f-leopardo { width: 56% !important; }
+  .hung.f-calaveras { width: 52% !important; }
+  .hung.f-hierro { width: 38% !important; }
+  .hung.f-madera { width: 34% !important; }
+  .hung.f-rococo { width: 42% !important; }
+  .hung.f-plumas { width: 46% !important; }
+  .hung:nth-child(even) { margin-top: 1.4rem; }
   .hung .label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hung, .hung:hover { transition: none; } }
