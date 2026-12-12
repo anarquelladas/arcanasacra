@@ -1,3 +1,4 @@
+// Requires (not in package.json, to keep the Cloudflare build lean): npm i --no-save opentype.js potrace
 // "Arcana Smudge": version manchurreada de Billa Mount (Alit Design) con sus mismas formas y finura. OBRA DERIVADA: solo para usar con la
 // licencia comercial de Billa Mount que cubra modificar y embeber (web) la fuente. Quita ambos archivos si la licencia no lo permite.
 // Cada glifo se rasteriza, se le da borde de tinta irregular, se entrecorta donde el trazo es fino, se le anaden desperfectos y se vectoriza.
