@@ -70,3 +70,7 @@ Posiciones de ojos e iris en `GAZES` de `Altar.tsx`. El retrato va en left 21.7 
 ## Sesion 2026-12-04 (2.7.5 candidatas sonido)
 - Candidatas en docs/img/candidatas-sonido/ (CANDIDATAS.md): Walters 54208 campanilla (PD), Rijksmuseum Tafelbel BK-NM-2280/5445 (CC0), Wellcome L0011331 reloj de arena (CC BY 4.0), Walters 54213 campana sacristia (PD). Sin integrar.
 - outline.mjs: CFG no se exporta; trabajar con copia en scratchpad (import sharp via dist/index.cjs; el check de main usa endsWith del nombre). Fondos grises con sombra proyectada: thr 85. Fondo azul degradado (Walters 5479) falla. Rijksmuseum tafelbel: busqueda "tafelbel Rijksmuseum" en Commons da muchas CC0.
+
+## Sesion 2026-12-12 (interruptor sol/luna)
+- sun/moon.webp (+ink/): xilografia alemana 1493 "Sun and Moon" (Commons, PD, autor desconocido, 600x578, coloreada a mano). 140x140 transparente. Sol = mascara por amarillo cerrada; luna = no-papel a la derecha excluyendo sol, cierre 22 + apertura 14. Noche = hueso donde hay papel menos tinta; dia = solo tinta (max canal <150). Script en scratchpad (make.mjs, no versionado); original y hoja en docs/img/candidatas-solluna/.
+- sharp: blur/extract sobre raw 1 canal devuelve 3 canales -> .toColourspace('b-w'); erosion por blur necesita margen blanco alrededor.
