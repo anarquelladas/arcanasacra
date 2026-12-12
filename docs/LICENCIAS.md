@@ -28,6 +28,7 @@ Pie de la web (`Base.astro`) y README llevan los créditos agrupados por autor; 
 | bat, batface | Ernst Haeckel, *Kunstformen der Natur* | Dominio público | por confirmar | sí | ok |
 | skeleton | Andreas Vesalius, *De humani corporis fabrica* (164frc) | Dominio público | por confirmar | sí | ok |
 | poison | Wellcome Collection, *Green glass poison bottle* (L0036271) | CC BY 4.0 | por confirmar | sí | ok |
+| sun, moon (interruptor noche/dia; recorte del grabado, trazo extraido y reentintado) | Autor desconocido, *Sun and Moon*, xilografia alemana de 1493 (copia coloreada a mano: se descarta el color) | Dominio publico (Commons: PD, obra anonima del s. XV) | https://commons.wikimedia.org/wiki/File:17th_c_Sun_and_Moon_Engraved_Image,_hand-colored.jpg | por anadir en pie (PD, no obliga) | ok. Original en docs/img/candidatas-solluna/ |
 | moth, moth-pepper, deathshead | Didier Descouens (MHNT), Wikimedia Commons | CC BY-SA 4.0 | por confirmar (archivos: *Acherontia atropos MHNT dos / Tête de mort*, *Biston betularia male dorsal*) | sí (con aviso de misma licencia) | ok |
 | tarot | Tarot World Project, *XVII L'Étoile*, Nicolas Conver 1760 | CC BY-SA 4.0 | por confirmar | sí | ok |
 | tarot-priestess, tarot-empress | Tarot World Project, *La Papesse* y *L'Imperatrice*, Nicolas Conver 1760 (Commons: File:II_LA_PAPESSE_Nicolas_Conver_Tarot_1760.jpg y File:II_L%27IMP%C3%89RATRICE_Nicolas_Conver_Tarot_1760.jpg) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:II_LA_PAPESSE_Nicolas_Conver_Tarot_1760.jpg | si (mismo credito que L'Etoile) | ok |

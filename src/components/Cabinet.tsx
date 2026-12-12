@@ -16,18 +16,21 @@ const FILTERS: { id: '' | ArtKind; label: string }[] = [
   { id: 'flash', label: 'Flash' },
 ];
 
-// Pared de marcos: cada hueco (x, y, ancho) esta en unidades de un lienzo de 1180 x 900; las piezas se reparten por orden
+// Pared de marcos: cada hueco (x, y, ancho) esta en unidades de un lienzo de 1180 x 830; las piezas se reparten por orden
 // y cada 8 empieza otra pared. Para cambiar la composicion basta con mover estos numeros.
-const WALL = { w: 1180, h: 900 };
+// Reglas de la composicion: tamanos distintos, alturas escalonadas y NUNCA juntos (ni en la pared ni en el orden del movil)
+// dos marcos de la misma familia: metal (peltre, hierro, calaveras), blandos (leopardo, plumas, terciopelo), y los de
+// forma redonda/oval (rococo, hierro, plumas) lo mas separados posible. El orden de la lista es tambien el del movil.
+const WALL = { w: 1180, h: 830 };
 const HANG: { f: FrameId; x: number; y: number; w: number; r: number }[] = [
-  { f: 'peltre', x: 0, y: 50, w: 230, r: -1.5 },
-  { f: 'rococo', x: 255, y: 0, w: 330, r: 1 },
-  { f: 'leopardo', x: 615, y: 40, w: 380, r: -1 },
-  { f: 'hierro', x: 985, y: 5, w: 195, r: 2 },
-  { f: 'plumas', x: 15, y: 530, w: 290, r: 1.5 },
-  { f: 'terciopelo', x: 325, y: 450, w: 275, r: -1.5 },
-  { f: 'calaveras', x: 640, y: 420, w: 340, r: 1 },
-  { f: 'madera', x: 960, y: 290, w: 215, r: -2 },
+  { f: 'peltre', x: 20, y: 40, w: 180, r: -2 },
+  { f: 'leopardo', x: 235, y: 0, w: 400, r: 1.2 },
+  { f: 'hierro', x: 675, y: 75, w: 215, r: 2.5 },
+  { f: 'madera', x: 925, y: 8, w: 200, r: -2.5 },
+  { f: 'terciopelo', x: 690, y: 405, w: 205, r: 2 },
+  { f: 'rococo', x: 25, y: 445, w: 285, r: 1.5 },
+  { f: 'calaveras', x: 335, y: 345, w: 320, r: -1 },
+  { f: 'plumas', x: 925, y: 335, w: 245, r: -1.5 },
 ];
 
 function Framed({ p, slot }: { p: ArtPiece; slot: (typeof HANG)[number] }) {
