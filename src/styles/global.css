@@ -1,21 +1,10 @@
-/* Billa Mount (Alit Design) solo para el logotipo "Arcana Sacra".
-   El archivo actual es la DEMO de uso personal (sin tildes ni eñes);
-   para la web pública hace falta la licencia comercial: sustituye el
-   archivo por el de la versión completa con el mismo nombre. */
-/* Arcana Smudge: Billa Mount manchurreada (trazo fino entrecortado, tinta irregular).
-   Obra derivada generada con tools/make_smudge_billa.mjs: la licencia de Billa Mount
-   debe permitir modificarla y embeberla en la web. */
+/* Sacra Script: caligrafia de plumilla calcada de una lamina, con los trazos finos cortados.
+   Los trazos finos son muy delicados: usarla grande (48 px o mas). */
 @font-face {
-  font-family: 'Arcana Smudge';
-  src: url('/fonts/arcana-smudge.otf') format('opentype');
+  font-family: 'Sacra Script';
+  src: url('/fonts/sacra-script.woff2') format('woff2'), url('/fonts/sacra-script.otf') format('opentype');
   font-display: swap;
 }
-@font-face {
-  font-family: 'Billa Mount';
-  src: url('/fonts/billa-mount.ttf') format('truetype');
-  font-display: swap;
-}
-
 :root {
   --bg: #0e0d0b;
   --surface: #0d0c0a;
@@ -34,9 +23,9 @@
   --paper: #d9ccb0;
   --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --caps: 'Cormorant SC', 'Cormorant Garamond', Georgia, serif;
-  --script: 'Arcana Smudge', 'Billa Mount', 'Ballet', cursive;
-  --script-2: 'Arcana Smudge', 'Billa Mount', 'Ballet', cursive;
-  --logo: 'Arcana Smudge', 'Billa Mount', 'Ballet', cursive;
+  --script: 'Sacra Script', 'Ballet', cursive;
+  --script-2: 'Sacra Script', 'Ballet', cursive;
+  --logo: 'Sacra Script', 'Ballet', cursive;
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: dark;
 }

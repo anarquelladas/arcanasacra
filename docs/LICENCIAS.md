@@ -8,7 +8,7 @@ Pie de la web (`Base.astro`) y README llevan los créditos agrupados por autor; 
 
 | Riesgo | Gravedad | Qué hay que hacer |
 | --- | --- | --- |
-| Fuente **Billa Mount**: archivo = demo "just for personal use" de Kana Widana / Alit Design (© 2020) | Alto, **aceptado por Ann (decisión 2026-11-26; no volver a preguntar)** | Nada ahora. Reabrir solo si Ann compra la licencia (~17 $, Fontspring) o pasa a Ballet. |
+| Fuente **Sacra Script**: generada 100 % con IA por Ann (lámina → fuente); sin licencia de terceros | Ninguno | Nada. Billa Mount ya no se usa en la web (riesgo cerrado 2026-12-13). |
 | **`frame.webp`** (marco ovalado de forja): imagen aportada por Ann, origen sin confirmar. Es el marco en uso de todos los retratos | Alto | Ann: de dónde salió; o sustituir por uno libre (tarea 2.5). |
 | **`ball-3.webp` y `ball-4.webp`** (bola de cristal de prueba; `ball-4` roja es la de la portada por defecto, `?ball=3` la otra): de Pinterest, aportadas por Ann; autor y licencia desconocidos | Alto | Ann: enlace original de cada una; si no hay licencia libre, sustituir por una libre (Met `ball.webp` CC0 ya está en el repo) o retirar antes de publicar en `main` (P.2). Nota: el montaje usa textura de ball-3. |
 | **`moth-brahmaea.webp`** (candidata de polilla, activa con `?moth=b`): origen y licencia no constan en el repo. *(Saturnia ya documentada: Descouens, CC BY-SA 4.0.)* | Bajo | No se usa por defecto: retirarla junto con el código de prueba `?moth=` (P.3), o documentar su origen si se conserva. |
@@ -71,3 +71,7 @@ Los 8 marcos de `public/marcos/` (rococo, leopardo, terciopelo, hierro, peltre, 
 
 - Marcos nuevos (`public/marcos/`: espinas, corona, calado, plata, octogono, sol), objetos colgantes de la pared (`public/pared/`: rosas, velas, atrapasueños, pentagrama, máscara, cráneos de ciervo y toro) y el damasco de fondo de Art (`public/tex/damasco*.webp`) están generados con Gemini (cuenta de Ann) y recortados del fondo verde croma. Originales en `docs/img/marcos-gemini/`. Pendiente: revisar las condiciones de uso comercial de Gemini.
 - Fuente **Arcana Smudge** (`public/fonts/arcana-smudge.otf`): versión manchurreada de Billa Mount (trazo fino entrecortado y tinta irregular), generada con `tools/make_smudge_billa.mjs` a partir de `billa-mount.ttf`. Es obra derivada, así que hereda el estado de Billa Mount: hoy es la demo de uso personal (aceptado por Ann, 2026-11-26). Para publicarla con licencia: comprar la licencia comercial, comprobar que permite modificar y embeber la fuente, y regenerar con ese archivo (`node tools/make_smudge_billa.mjs <billa-completa.ttf>`).
+
+## 2026-12-13 — fuente Sacra Script
+
+- La web usa la fuente **Sacra Script** (`public/fonts/sacra-script.woff2` y `.otf`): caligrafía de plumilla con los trazos finos cortados, creada por Ann pidiéndole a una IA primero una lámina y luego convirtiéndola en fuente. No hay licencia de terceros. Sustituye a Arcana Smudge (derivada de Billa Mount); Billa Mount deja de usarse y de cargarse en la web, y el respaldo es Ballet (OFL). Los archivos antiguos (`arcana-smudge.otf`, `arcana-hairline.otf`, `billa-mount.ttf`) siguen en `public/fonts/` sin usarse.

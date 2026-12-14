@@ -50,7 +50,7 @@ Lo que **le gusta**:
 - Imágenes **de alto contraste tipo sello / grabado entintado**, hechas a partir de **fotos o grabados reales**
   (sus referencias: hojas de sellos victorianos — daga, frasco, crucifijo, pistola, rejas, lámparas).
 - Ornamental, *southern gothic*, antiguo, rococó, pero **limpio y con aire**.
-- Tipografía caligráfica con grandes floreos: **Billa Mount** (la de sacredskins.net). Respaldo libre: **Ballet**.
+- Tipografía caligráfica con grandes floreos: **Sacra Script** (hecha por Ann con IA, sin licencia de terceros; usarla grande, 48 px o más). Respaldo libre: **Ballet**. Billa Mount ya no se usa.
   Texto en **Cormorant Garamond**, versalitas en **Cormorant SC**.
 - Interacción mediante **objetos/imágenes**, no botones típicos. El ojo central que sigue al cursor.
 - Portada con **pocas piezas y grandes**, ordenadas (no muchas pequeñas y desordenadas).
@@ -75,7 +75,7 @@ Sangre: `src/components/Blood.tsx`, simulada en canvas (banda fina en el borde s
 - Créditos actuales (pie de la web y README): Walters Art Museum (PD), The Met (*Lover's Eyes*, bola de cristal, candelabro de Pugin; CC0),
   Haeckel y Vesalius (PD), Wellcome Collection (frasco de veneno, CC BY 4.0), Didier Descouens (polillas, CC BY-SA), Tarot World Project (*L'Étoile*, CC BY-SA).
 - **No** usar las hojas de sellos que Ana mandó como referencia: parecen un producto comercial.
-- Fuente Billa Mount en `public/fonts/billa-mount.ttf`.
+- Fuente Sacra Script en `public/fonts/sacra-script.woff2` y `.otf`.
 
 ## Convenciones de código
 

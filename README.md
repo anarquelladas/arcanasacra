@@ -9,7 +9,7 @@ Web personal de tatuaje, dibujo y código. Hecha con **Astro + TypeScript + Reac
 
 Los objetos son imágenes de sello de alto contraste en `public/objetos/` (generadas con `scripts/stamp.py`). Puedes sustituir cualquiera por tu propio dibujo escaneado con el mismo nombre: PNG/WebP con fondo transparente y tinta clara. Las texturas se generan con `scripts/textures.py`.
 
-Tipografías: Billa Mount (solo el logotipo; ver riesgo en `docs/LICENCIAS.md`), Ballet (títulos y subtítulos, licencia libre OFL) y Cormorant Garamond (texto).
+Tipografías: Sacra Script (títulos y logotipo; hecha con IA, sin licencia de terceros), Ballet (respaldo, licencia libre OFL) y Cormorant Garamond (texto).
 
 ## En tu ordenador
 
