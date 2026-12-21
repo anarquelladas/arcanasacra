@@ -52,8 +52,9 @@ function Card({ repo, index, open, onToggle }: { repo: Repo; index: number; open
     >
       <div className="spin">
         <button className="side back" onClick={onToggle} aria-expanded={open} aria-label={`Reveal ${pretty(repo.name)}`}>
-          <span className="back-frame" aria-hidden="true"><Dual file="moth.webp" className="back-art" /></span>
+          <span className="back-frame" aria-hidden="true"><Dual file="ornament-rose.webp" className="back-art" />{(['tl', 'tr', 'br', 'bl'] as const).map((c) => <span key={c} className={`corner ${c}`}><Dual file="corner-b.webp" /></span>)}</span>
           <span className="numeral">{numeral}</span>
+          <span className="hint" aria-hidden="true">Click to turn <i>⟳</i></span>
           <span className="glint" aria-hidden="true" />
         </button>
         <article className="side face" aria-hidden={!open}>
