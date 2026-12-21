@@ -75,3 +75,8 @@ Los 8 marcos de `public/marcos/` (rococo, leopardo, terciopelo, hierro, peltre, 
 ## 2026-12-13 — fuente Sacra Script
 
 - La web usa la fuente **Sacra Script** (`public/fonts/sacra-script.woff2` y `.otf`): caligrafía de plumilla con los trazos finos cortados, creada por Ann pidiéndole a una IA primero una lámina y luego convirtiéndola en fuente. No hay licencia de terceros. Sustituye a Arcana Smudge (derivada de Billa Mount); Billa Mount deja de usarse y de cargarse en la web, y el respaldo es Ballet (OFL). Los archivos antiguos (`arcana-smudge.otf`, `arcana-hairline.otf`, `billa-mount.ttf`) siguen en `public/fonts/` sin usarse.
+
+## 2026-12-21 — reverso de las cartas de Code
+
+- `public/objetos/ornament-rose.webp` (rombo con rosa) y `public/objetos/corner-b.webp` (esquineros, recortados de ese mismo rombo): imagen que Ann aportó; **procedencia y licencia sin comprobar**. Pendiente de confirmar que se puede usar (o sustituir por un grabado de dominio público) antes de dar la web por cerrada.
+- Fuente Sacra Script actualizada con la versión corregida (letra C) de `TinteroOriginal.zip`; sigue siendo obra de Ann, sin licencia de terceros.
