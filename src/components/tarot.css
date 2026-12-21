@@ -46,11 +46,29 @@
   box-shadow: 0 14px 24px rgba(0, 0, 0, .5);
 }
 .back { padding: 7%; border: 0; background: var(--surface); cursor: pointer; overflow: hidden; box-shadow: 0 14px 24px rgba(0,0,0,.5), inset 0 0 0 1px rgba(233,223,200,.12); }
-.back-frame { position: absolute; inset: 7%; display: grid; place-items: center; border: 1px solid rgba(233,223,200,.55); outline: 1px solid rgba(233,223,200,.25); outline-offset: 4px; }
-.back .back-art { width: 78%; height: auto; display: block; }
+.back-frame { position: absolute; inset: 7%; display: grid; place-items: center; }
+.back .corner { position: absolute; width: 20%; opacity: .95; pointer-events: none; }
+.back .corner img { width: 100%; height: auto; display: block; }
+.back .corner.tl { top: -3%; left: -3%; } .back .corner.tr { top: -3%; right: -3%; transform: scaleX(-1); }
+.back .corner.bl { bottom: -3%; left: -3%; transform: scaleY(-1); } .back .corner.br { bottom: -3%; right: -3%; transform: scale(-1, -1); }
+.back .back-art { width: auto; height: 70%; max-width: 86%; object-fit: contain; display: block; }
 .back .numeral {
   position: absolute; left: 0; right: 0; bottom: 3.2%;
   font-family: var(--caps); color: var(--ink-dim); font-size: .85rem; letter-spacing: .3em;
+}
+.back .hint {
+  position: absolute; left: 0; right: 0; top: 11%;
+  font-family: var(--caps); color: var(--ink); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+  opacity: .8; transition: opacity .3s;
+  animation: hint-pulse 2.8s ease-in-out infinite;
+}
+.back .hint i { font-style: normal; display: inline-block; margin-left: .2em; }
+.arcano:hover .hint i { animation: hint-turn 1.2s linear infinite; }
+.arcano:hover .hint { opacity: 1; animation: none; }
+@keyframes hint-pulse { 0%, 100% { opacity: .45; } 50% { opacity: .95; } }
+@keyframes hint-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .back .hint, .arcano:hover .hint i { animation: none; }
 }
 .back .glint {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
