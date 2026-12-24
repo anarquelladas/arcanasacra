@@ -58,6 +58,8 @@ function Card({ repo, index, open, onToggle }: { repo: Repo; index: number; open
           <span className="glint" aria-hidden="true" />
         </button>
         <article className="side face" aria-hidden={!open}>
+          <img className="fw" src="/objetos/ink/ornament-rose.webp" alt="" aria-hidden="true" draggable={false} loading="lazy" />
+          {(['tl', 'tr', 'bl', 'br'] as const).map((c) => <img key={c} className={`fc ${c}`} src="/objetos/ink/corner-b.webp" alt="" aria-hidden="true" draggable={false} loading="lazy" />)}
           <header>
             <span className="caps num">{numeral}</span>
           </header>
