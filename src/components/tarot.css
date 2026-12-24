@@ -58,14 +58,19 @@
 }
 .back .hint {
   position: absolute; left: 0; right: 0; top: 11%;
-  font-family: var(--caps); color: var(--ink); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
-  opacity: .8; transition: opacity .3s;
+  font-family: var(--caps); color: #f6efdc; font-size: .78rem; letter-spacing: .24em; text-transform: uppercase;
+  opacity: .9; transition: opacity .3s, text-shadow .3s;
+  text-shadow: 0 0 6px rgba(233,223,200,.75), 0 0 16px rgba(233,223,200,.4);
   animation: hint-pulse 2.8s ease-in-out infinite;
 }
 .back .hint i { font-style: normal; display: inline-block; margin-left: .2em; }
 .arcano:hover .hint i { animation: hint-turn 1.2s linear infinite; }
-.arcano:hover .hint { opacity: 1; animation: none; }
-@keyframes hint-pulse { 0%, 100% { opacity: .45; } 50% { opacity: .95; } }
+.arcano:hover .hint { opacity: 1; animation: none; text-shadow: 0 0 8px rgba(246,239,220,.95), 0 0 22px rgba(233,223,200,.6); }
+:root[data-theme='light'] .back .hint { color: var(--ink); text-shadow: none; }
+@keyframes hint-pulse {
+  0%, 100% { opacity: .6; text-shadow: 0 0 3px rgba(233,223,200,.4), 0 0 8px rgba(233,223,200,.2); }
+  50% { opacity: 1; text-shadow: 0 0 7px rgba(246,239,220,.9), 0 0 20px rgba(233,223,200,.5); }
+}
 @keyframes hint-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .back .hint, .arcano:hover .hint i { animation: none; }
@@ -81,14 +86,15 @@
   transform: rotateY(180deg);
   background: url('/tex/paper.webp') center / 320px;
   color: var(--ink-dark);
-  padding: 9% 9% 7%;
+  padding: 9% 9% 18%;
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  outline: 1px solid var(--ink-dark); outline-offset: -8px;
   overflow: hidden;
 }
-.face::before {
-  content: ''; position: absolute; inset: 11px; border: .5px solid rgba(42, 34, 24, .6); border-radius: 4px; pointer-events: none;
-}
+.face > * { position: relative; z-index: 1; }
+.face .fw { position: absolute; z-index: 0; left: 50%; top: 52%; height: 86%; width: auto; transform: translate(-50%, -50%); opacity: .09; pointer-events: none; }
+.face .fc { position: absolute; z-index: 0; width: 14%; height: auto; opacity: .9; pointer-events: none; }
+.face .fc.tl { top: 2.5%; left: 3%; } .face .fc.tr { top: 2.5%; right: 3%; transform: scaleX(-1); }
+.face .fc.bl { bottom: 2.5%; left: 3%; transform: scaleY(-1); } .face .fc.br { bottom: 2.5%; right: 3%; transform: scale(-1, -1); }
 .face .num { font-size: 1rem; }
 .cameo {
   --bg: var(--surface);
